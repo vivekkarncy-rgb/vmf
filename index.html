@@ -1709,12 +1709,22 @@
     <div class="policy-modal-dialog" data-lenis-prevent>
       <div class="policy-modal-header">
         <h3 id="policyModalTitle" class="policy-modal-title">Institutional Policy</h3>
-        <button class="policy-modal-close" onclick="closePolicyModal()" aria-label="Close policy dialog">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div class="policy-modal-actions">
+          <button type="button" class="policy-modal-download" id="policyModalDownloadBtn" onclick="downloadCurrentPolicy()" aria-label="Download policy document" title="Download policy document">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download</span>
+          </button>
+          <button class="policy-modal-close" onclick="closePolicyModal()" aria-label="Close policy dialog">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="policy-modal-body" id="policyModalBody" tabindex="0">
         <!-- Content injected dynamically -->

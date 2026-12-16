@@ -1122,9 +1122,25 @@ const policyRegistry = {
   }
 };
 
+const policyDocuments = {
+  'collections-recovery-policy': 'assets/policies/Collections_and_Recovery_Policy.docx',
+  'directors-fit-proper-policy': 'assets/policies/Directors_Fit_and_Proper_Policy.docx',
+  'fair-practices-code': 'assets/policies/Fair_Practices_Code.docx',
+  'grievance-redressal': 'assets/policies/Grievance_Redressal_Policy.docx',
+  'interest-rate-policy': 'assets/policies/Interest_Rate_Policy.docx',
+  'whistle-blower-policy': 'assets/policies/Whistle_Blower_Policy.docx',
+  'kyc-aml-policy': 'assets/policies/KYC_and_AML_Policy.docx',
+  'independent-directors-policy': 'assets/policies/Policy_for_Independent_Directors.docx',
+  'privacy-policy': 'assets/policies/Privacy_Policy.docx',
+  'related-party-transactions': 'assets/policies/Related_Party_Transactions_Policy.docx'
+};
+
+let currentPolicyId = 'underwriting-policy';
+
 function openPolicyModal(policyId) {
   closeDropdowns();
-  const policy = policyRegistry[policyId] || policyRegistry['underwriting-policy'];
+  currentPolicyId = policyRegistry[policyId] ? policyId : 'underwriting-policy';
+  const policy = policyRegistry[currentPolicyId];
   const modal = document.getElementById('policyModal');
   const titleEl = document.getElementById('policyModalTitle');
   const bodyEl = document.getElementById('policyModalBody');
@@ -1143,6 +1159,37 @@ function openPolicyModal(policyId) {
     }
   }
 }
+
+function downloadCurrentPolicy() {
+  const policy = policyRegistry[currentPolicyId] || policyRegistry['underwriting-policy'];
+  const docPath = policyDocuments[currentPolicyId];
+
+  if (docPath) {
+    const link = document.createElement('a');
+    link.href = docPath;
+    link.download = docPath.split('/').pop();
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    return;
+  }
+
+  // Fallback for policies without a pre-uploaded .docx file: generate a formatted Word (.doc) document
+  const safeName = (policy.title || 'VMF_Policy').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+  const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${policy.title}</title>` +
+    `<style>body{font-family:Calibri,Arial,sans-serif;line-height:1.6;color:#1e293b;margin:32px;}h1{color:#05244F;font-size:20pt;border-bottom:2px solid #05244F;padding-bottom:8px;}h4{color:#05244F;margin-top:18px;margin-bottom:6px;}table{border-collapse:collapse;width:100%;margin:12px 0;}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;}</style>` +
+    `</head><body><h1>${policy.title}</h1><p><strong>VMF Finance Limited</strong> (RBI Registered NBFC-ICC)</p>${policy.content}</body></html>`;
+  const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${safeName}.doc`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+window.downloadCurrentPolicy = downloadCurrentPolicy;
 
 function closePolicyModal() {
   const modal = document.getElementById('policyModal');
