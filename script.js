@@ -2498,7 +2498,7 @@ class CardSwap {
       const depthT = Math.min(1, Math.max(0, card.p / Math.max(1, this.visible - 1)));
       shade.style.opacity = (this.dim * 0.62 * depthT).toFixed(3);
     }
-    el.style.cursor = card.phase === 'drag' ? 'grabbing' : card.pos > 0 ? 'pointer' : this.draggable ? 'grab' : '';
+    el.style.cursor = card.phase === 'drag' ? 'grabbing' : (card.pos > 0 || !this.draggable) ? 'pointer' : 'grab';
     if (card.pos === 0) el.setAttribute('data-front', '');
     else el.removeAttribute('data-front');
   }
@@ -2836,7 +2836,11 @@ class CardSwap {
     if (!target || !this.root.contains(target)) return;
     const index = Number(target.getAttribute('data-swap-index'));
     const position = this.state.order.indexOf(index);
-    if (position > 0) this.goTo(position);
+    if (position > 0) {
+      this.goTo(position);
+    } else if (position === 0) {
+      this.shift(1);
+    }
   };
 
   onKeyDown = (event) => {
@@ -2901,7 +2905,7 @@ function initHeroCardSwap() {
       delay: 4000,
       autoplay: true,
       pauseOnHover: true,
-      draggable: true
+      draggable: false
     });
     window.heroCardSwapInstance = heroCardSwapInstance;
   }
