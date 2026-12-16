@@ -781,7 +781,7 @@ a:hover {
 }
 
 .hero-p-entrance {
-  animation: heroFadeUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: none;
 }
 
 /* Hero Facility Scope & Starting Amount Highlight */
@@ -827,11 +827,11 @@ a:hover {
 
 .hero-cta-entrance {
   margin-bottom: 40px;
-  animation: heroFadeUp 0.7s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: none;
 }
 
 .hero-badges-entrance {
-  animation: heroFadeUp 0.7s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: none;
 }
 
 .hero-card-entrance {

@@ -1888,26 +1888,11 @@ window.ScrambleText = ScrambleText;
 function initHeroEntrance() {
   if (isReducedMotion || typeof gsap === 'undefined') return;
 
-  const heroP = document.querySelector('.hero-p');
-  const heroCta = document.querySelector('.hero-cta-entrance') || document.querySelector('.hero-sec .btn-cta')?.parentElement;
-  const heroBadges = document.querySelector('.hero-badges-row');
   const simCard = document.querySelector('.velocity-card');
-
-  const timeline = gsap.timeline({ delay: 0.35 });
-
-  const elements = [heroP, heroCta, heroBadges].filter(Boolean);
-  if (elements.length) {
-    timeline.fromTo(elements,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'vmfEase' }
-    );
-  }
-
   if (simCard) {
-    timeline.fromTo(simCard,
+    gsap.fromTo(simCard,
       { opacity: 0, x: 35, scale: 0.98 },
-      { opacity: 1, x: 0, scale: 1, duration: 0.95, ease: 'vmfEase' },
-      0.15
+      { opacity: 1, x: 0, scale: 1, duration: 0.95, delay: 0.5, ease: 'vmfEase' }
     );
   }
 }
