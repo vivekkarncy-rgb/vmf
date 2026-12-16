@@ -2522,6 +2522,46 @@ reveal-wrapper[mode="section"] {
   box-sizing: border-box;
 }
 
+.concave-carousel-shell {
+  position: relative;
+  width: 100%;
+}
+
+.concave-carousel__nav-btn--side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  color: var(--vmf-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(5, 36, 79, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.concave-carousel__nav-btn--side:hover {
+  background: var(--vmf-navy);
+  color: #FFFFFF;
+  border-color: var(--vmf-navy);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 8px 22px rgba(5, 36, 79, 0.22);
+}
+
+.concave-carousel__nav-btn--prev {
+  left: 16px;
+}
+
+.concave-carousel__nav-btn--next {
+  right: 16px;
+}
+
 /* Contain carousel sections strictly within screen width with seamless gradient edge fading */
 .concave-carousel-wrap,
 #concaveCarouselWrapper {
@@ -2564,6 +2604,7 @@ reveal-wrapper[mode="section"] {
     padding-right: 20px !important;
   }
 
+  .concave-carousel-shell,
   .concave-carousel-wrap,
   #concaveCarouselWrapper,
   .concave-carousel,

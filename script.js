@@ -4335,7 +4335,7 @@ function initConcaveCarousel() {
         currentPos = targetPos;
         isSnapping = false;
       } else {
-        currentPos += diff * Math.min(1, 9 * dt);
+        currentPos += diff * Math.min(1, 20 * dt);
       }
     } else if (Math.abs(velocity) > 0.01) {
       currentPos += velocity * dt * 60;
@@ -4347,8 +4347,15 @@ function initConcaveCarousel() {
       }
     }
 
-    // Keep currentPos cleanly in [0, count)
-    currentPos = ((currentPos % count) + count) % count;
+    // Keep currentPos cleanly in [0, count) while preserving targetPos offset
+    while (currentPos < 0) {
+      currentPos += count;
+      targetPos += count;
+    }
+    while (currentPos >= count) {
+      currentPos -= count;
+      targetPos -= count;
+    }
 
     // Centered item index
     const centerIdx = Math.round(currentPos) % count;
@@ -4450,7 +4457,8 @@ function initConcaveCarousel() {
   // Controls
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      targetPos = Math.round(currentPos) - 1;
+      const base = isSnapping ? targetPos : Math.round(currentPos);
+      targetPos = base - 1;
       isSnapping = true;
       velocity = 0;
     });
@@ -4458,7 +4466,8 @@ function initConcaveCarousel() {
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      targetPos = Math.round(currentPos) + 1;
+      const base = isSnapping ? targetPos : Math.round(currentPos);
+      targetPos = base + 1;
       isSnapping = true;
       velocity = 0;
     });

@@ -663,17 +663,31 @@
 
         <!-- Circular Carousel 3D (React Bits Cylinder Engine) -->
         <!-- Concave Carousel (React Bits Pro Gallery Wall - Desktop) -->
-        <div class="concave-carousel-wrap" id="concaveCarouselWrapper">
-          <div class="concave-carousel" id="concaveCarousel" role="region" aria-label="Financing Across Industries Concave Gallery Wall" tabindex="0">
-            <div class="concave-carousel__stage" id="concaveStage">
+        <div class="concave-carousel-shell">
+          <button type="button" class="concave-carousel__nav-btn concave-carousel__nav-btn--side concave-carousel__nav-btn--prev" id="concavePrevBtn" aria-label="Previous industry">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
 
-              <!-- 3D Concave Wall (Curved around viewer) -->
-              <div class="concave-carousel__wall" id="concaveWall">
-                <!-- Dynamically mounted concave panels with reflection -->
+          <div class="concave-carousel-wrap" id="concaveCarouselWrapper">
+            <div class="concave-carousel" id="concaveCarousel" role="region" aria-label="Financing Across Industries Concave Gallery Wall" tabindex="0">
+              <div class="concave-carousel__stage" id="concaveStage">
+
+                <!-- 3D Concave Wall (Curved around viewer) -->
+                <div class="concave-carousel__wall" id="concaveWall">
+                  <!-- Dynamically mounted concave panels with reflection -->
+                </div>
               </div>
+              
             </div>
-            
           </div>
+
+          <button type="button" class="concave-carousel__nav-btn concave-carousel__nav-btn--side concave-carousel__nav-btn--next" id="concaveNextBtn" aria-label="Next industry">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </div>
 
         <!-- Mobile 2-Column Industry Cards Grid (Matching User Reference Design) -->
