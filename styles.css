@@ -7208,6 +7208,13 @@ reveal-wrapper[mode="section"]>.section,
   display: none !important;
 }
 
+/* Temporarily Hide Estimate Calculator */
+#calculatorWrapper,
+#calculator,
+.wc-calc-section {
+  display: none !important;
+}
+
 
 #faq {
   border-bottom: none !important;

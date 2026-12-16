@@ -4496,14 +4496,14 @@ window.scrollToContactForm = scrollToContactForm;
 function scrollToCalculator(e) {
   if (e) e.preventDefault();
   const calcSection = document.getElementById('calculator');
-  if (calcSection) {
+  if (calcSection && calcSection.offsetParent !== null) {
     if (typeof lenis !== 'undefined' && lenis) {
       lenis.scrollTo(calcSection, { offset: -60, duration: 1.1 });
     } else {
       calcSection.scrollIntoView({ behavior: 'smooth' });
     }
   } else {
-    window.location.href = 'index.html#calculator';
+    scrollToContactForm(e);
   }
 }
 window.scrollToCalculator = scrollToCalculator;
