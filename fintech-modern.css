@@ -3368,6 +3368,24 @@ section,
   height: 8px;
 }
 
+.chat-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.chat-list-num {
+  flex-shrink: 0;
+  min-width: 16px;
+  font-weight: 700;
+  color: #05244F;
+}
+
+.chat-list-text {
+  flex: 1;
+  min-width: 0;
+}
+
 .chat-time {
   display: block;
   font-size: 10px;

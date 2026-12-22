@@ -3431,12 +3431,45 @@ function getChatTimestamp() {
   return `${hours}:${minutes} ${ampm}`;
 }
 
+function formatBotHtmlContent(htmlContent) {
+  const parts = htmlContent.split(/(?:<br\s*\/?>\s*)+/gi);
+  let itemNum = 0;
+
+  return parts.map(rawPart => {
+    const part = rawPart.trim();
+    if (!part) return '';
+
+    const hasBullet = /^(?:&bull;|•)\s*/i.test(part);
+    const cleaned = part.replace(/^(?:&bull;|•)\s*/i, '');
+
+    const boldNumMatch = cleaned.match(/^<strong>(\d+)\.\s*([\s\S]*)$/i);
+    if (boldNumMatch) {
+      itemNum = parseInt(boldNumMatch[1], 10);
+      return `<div class="chat-list-item"><span class="chat-list-num">${boldNumMatch[1]}.</span><div class="chat-list-text"><strong>${boldNumMatch[2]}</div></div>`;
+    }
+
+    const plainNumMatch = cleaned.match(/^(\d+)\.\s*([\s\S]*)$/);
+    if (plainNumMatch) {
+      itemNum = parseInt(plainNumMatch[1], 10);
+      return `<div class="chat-list-item"><span class="chat-list-num">${plainNumMatch[1]}.</span><div class="chat-list-text">${plainNumMatch[2]}</div></div>`;
+    }
+
+    if (hasBullet) {
+      itemNum += 1;
+      return `<div class="chat-list-item"><span class="chat-list-num">${itemNum}.</span><div class="chat-list-text">${cleaned}</div></div>`;
+    }
+
+    itemNum = 0;
+    return part;
+  }).filter(Boolean).join('<span class="chat-para-gap" aria-hidden="true"></span>');
+}
+
 function appendChatMsg(sender, htmlContent) {
   const msgContainer = document.getElementById('chatMessages');
   if (!msgContainer) return;
-  
+
   const formattedContent = sender === 'bot'
-    ? htmlContent.replace(/(<br\s*\/?>\s*)+/gi, '<span class="chat-para-gap" aria-hidden="true"></span>')
+    ? formatBotHtmlContent(htmlContent)
     : htmlContent;
 
   const msgDiv = document.createElement('div');
