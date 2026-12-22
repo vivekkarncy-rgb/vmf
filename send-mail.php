@@ -232,8 +232,22 @@ try {
     smtpCmd($fp, 'QUIT', 221);
     fclose($fp);
 
-    echo json_encode(['success' => true, 'docket' => $docket]);
+    echo json_encode(['success' => true, 'docket' => $docket, 'transport' => 'smtp']);
 } catch (Throwable $e) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $fromAddr = 'noreply@vmffinance.com';
+    $mailHeaders = implode("\r\n", [
+        "From: VMF Finance Website <{$fromAddr}>",
+        "Reply-To: {$replyTo}",
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8",
+        "X-Mailer: PHP/" . phpversion()
+    ]);
+
+    if (@mail($toEmail, $encodedSubject, $htmlBody, $mailHeaders, "-f{$fromAddr}")) {
+        echo json_encode(['success' => true, 'docket' => $docket, 'transport' => 'sendmail']);
+    } else {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
 }
