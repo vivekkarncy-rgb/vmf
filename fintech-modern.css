@@ -3624,3 +3624,40 @@ section,
 .chat-receipt-details > div {
   margin-bottom: 2px;
 }
+
+/* ==========================================================================
+   MOBILE POPUP HEIGHT ADJUSTMENTS (Apply, Explore Steps, Policies)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .modal-backdrop {
+    padding: 16px !important;
+  }
+
+  .modal-dialog {
+    max-height: 78vh !important;
+    max-height: 78dvh !important;
+    padding: 20px 18px !important;
+    border-radius: 18px !important;
+  }
+
+  #appModal .form-group {
+    margin-bottom: 11px !important;
+  }
+
+  #appModal .form-control {
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .explore-steps-dialog {
+    height: 80vh !important;
+    height: 80dvh !important;
+    max-height: 80vh !important;
+    max-height: 80dvh !important;
+  }
+
+  .policy-modal-dialog {
+    max-height: 80vh !important;
+    max-height: 80dvh !important;
+  }
+}
