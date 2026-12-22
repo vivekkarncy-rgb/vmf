@@ -554,8 +554,8 @@ const policyRegistry = {
             <tr>
               <td><strong>Mr. Srinivasa Rao Palla</strong></td>
               <td>Principal Nodal Officer (All India)</td>
-              <td>Plot No. 43, The Park View, 5th Floor, Sy.No.55 to 58, Lumbini Avenue, Gachibowli, Hyderabad &ndash; 500032</td>
-              <td>Mobile: <strong>+91 9989166675</strong><br>Landline: <strong>040-42011067</strong></td>
+              <td>Plot No 754, 1st Floor, DBK Heights, Road No-38, Sri Swamy Ayyappa Society, Hyderabad Telangana 500081 India.</td>
+              <td>Mobile: <strong>+91 9989166675</strong></td>
               <td><code style="color: #15803D; font-weight: 700; background: #DCFCE7; padding: 2px 6px; border-radius: 4px;">compliance@vmffinance.com</code></td>
             </tr>
           </tbody>
