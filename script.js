@@ -3551,7 +3551,8 @@ function appendInteractiveOptions(options) {
       </button>`;
     }
     if (opt.action === 'apply') {
-      return `<button type="button" class="chat-chip chat-chip-action" onclick="(() => { scrollToContactForm(); toggleChatbot(); })()">
+      const fac = opt.facility || 'Invoice Financing';
+      return `<button type="button" class="chat-chip chat-chip-action" onclick="(() => { toggleChatbot(); openApplyModal('${fac}'); })()">
         <span>${opt.label || 'Apply Online'}</span>
       </button>`;
     }
@@ -3649,7 +3650,7 @@ function handleQuickChip(topic) {
     &bull; <strong>Tenure Flexibility:</strong> 30 to 120 days aligned with corporate buyer credit terms.<br>
     &bull; <strong>Rapid Appraisal:</strong> In-principle sanction within 48–72 business hours.<br>
     &bull; <strong>Repayment Mechanism:</strong> Automatic settlement upon buyer invoice realization.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Apply for Invoice Financing</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Apply for Invoice Financing</button>`;
     
     followUps = [
       { key: 'docs', label: 'Required Documents' },
@@ -3666,7 +3667,7 @@ function handleQuickChip(topic) {
     &bull; <strong>Supplier Direct Disbursement:</strong> Capital disbursed directly to approved material vendors.<br>
     &bull; <strong>Collateral Structure:</strong> Primarily underwritten against buyer creditworthiness and PO validity.<br>
     &bull; <strong>Target Borrowers:</strong> MSME manufacturers, EPC contractors, and corporate suppliers.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Apply for PO Financing</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Purchase Order Financing')">Apply for PO Financing</button>`;
 
     followUps = [
       { key: 'docs', label: 'Required Documents Checklist' },
@@ -3683,7 +3684,7 @@ function handleQuickChip(topic) {
     &bull; <strong>Transparent Interest:</strong> Interest calculated strictly on the utilized amount, not the sanctioned limit.<br>
     &bull; <strong>Tenure &amp; Renewal:</strong> Flexible short-term cycles with prompt periodic renewals.<br>
     &bull; <strong>Zero Structural Lock-in:</strong> Repay early without punitive exit penalties.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Check Working Capital Eligibility</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Working Capital Financing')">Check Working Capital Eligibility</button>`;
 
     followUps = [
       { action: 'calc', label: 'Open Estimate Calculator' },
@@ -3700,7 +3701,7 @@ function handleQuickChip(topic) {
     &bull; <strong>3. Financial Records:</strong> Last 12 months GST returns (GSTR-3B &amp; GSTR-1), 6–12 months primary bank statements.<br>
     &bull; <strong>4. Financial Statements:</strong> Audited Balance Sheets and P&amp;L accounts for the last 2 financial years.<br>
     &bull; <strong>5. Commercial Trade Proof:</strong> Invoices with proof of delivery or verified Purchase Orders from buyers.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Submit Documents Online</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Submit Documents Online</button>`;
 
     followUps = [
       { action: 'apply', label: 'Start Application' },
@@ -3715,7 +3716,7 @@ function handleQuickChip(topic) {
     &bull; <strong>Operational Vintage:</strong> Minimum 1–2 years of continuous commercial operations.<br>
     &bull; <strong>Buyer Quality:</strong> Regular transactions with established corporate, institutional, or government buyers.<br>
     &bull; <strong>Banking Discipline:</strong> Clean repayment conduct with healthy cash flow velocity.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Check Your Eligibility Now</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Check Your Eligibility Now</button>`;
 
     followUps = [
       { action: 'apply', label: 'Fill Eligibility Form' },
@@ -3752,19 +3753,9 @@ function handleQuickChip(topic) {
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'apply') {
-    userText = "How do I apply for financing online?";
-    botReply = `<strong>Quick 3-Step Online Application:</strong><br>
-    1. Fill in your business details in our application form below.<br>
-    2. Upload basic KYC and banking statements for instant appraisal.<br>
-    3. Review transparent sanction terms and draw down funds directly.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Go to Application Form</button>`;
-
-    followUps = [
-      { action: 'apply', label: 'Open Application Form' },
-      { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
-      { action: 'main_menu', label: 'Back to List' }
-    ];
+    toggleChatbot();
+    openApplyModal('Invoice Financing');
+    return;
   } else if (topic === 'agent' || topic === 'call') {
     userText = "Connect me with VMF Support Desk / Call Now";
     botReply = `<strong>VMF Support Desk:</strong><br>
@@ -4002,7 +3993,7 @@ function handleChatSubmit(e) {
   else if (lower.includes('invoice') || lower.includes('bill') || lower.includes('receivable') || lower.includes('discount')) {
     botReply = `<strong>Invoice Financing (Receivables Discounting):</strong><br>
     Advance up to 90% against verified invoices from approved corporate buyers, bridging 30–120 day payment terms with 48–72h disbursal.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Apply for Invoice Financing</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Apply for Invoice Financing</button>`;
 
     followUps = [
       { key: 'docs', label: 'Invoice Documents' },
@@ -4016,7 +4007,7 @@ function handleChatSubmit(e) {
   else if (lower.includes('purchase order') || lower.includes('po') || lower.includes('order') || lower.includes('procure') || lower.includes('supplier')) {
     botReply = `<strong>Purchase Order (PO) Financing:</strong><br>
     Advance capital up to 80% to procure raw materials and execute verified client contracts without straining cash flow.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Apply for PO Financing</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Purchase Order Financing')">Apply for PO Financing</button>`;
 
     followUps = [
       { key: 'docs', label: 'Required PO Documents' },
@@ -4030,7 +4021,7 @@ function handleChatSubmit(e) {
   else if (lower.includes('working capital') || lower.includes('revolving') || lower.includes('cash flow') || lower.includes('daily') || lower.includes('limit')) {
     botReply = `<strong>Working Capital Financing:</strong><br>
     Revolving facility from ₹5 Lakhs to ₹5+ Crores structured around your operational turnover with transparent interest charged only on drawn limits.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Check Eligibility</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Working Capital Financing')">Check Eligibility</button>`;
 
     followUps = [
       { action: 'calc', label: 'Open Estimate Calculator' },
@@ -4048,7 +4039,7 @@ function handleChatSubmit(e) {
     &bull; 12 months GST returns (GSTR-3B &amp; GSTR-1)<br>
     &bull; 6–12 months primary bank statements<br>
     &bull; Audited balance sheets (2 years) &amp; Trade invoices/POs.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Upload / Apply</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Upload / Apply</button>`;
 
     followUps = [
       { action: 'apply', label: 'Submit Documents Online' },
@@ -4063,7 +4054,7 @@ function handleChatSubmit(e) {
     &bull; Registered Indian MSME, Pvt Ltd, or LLP with 1–2+ years operational vintage.<br>
     &bull; Verified commercial trade with established corporate or institutional buyers.<br>
     &bull; Satisfactory banking record and prompt repayment conduct.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Assess My Eligibility</button>`;
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Assess My Eligibility</button>`;
 
     followUps = [
       { action: 'apply', label: 'Fill Eligibility Form' },
@@ -4102,8 +4093,8 @@ function handleChatSubmit(e) {
   // Conditional Logic Branch 11: Apply / Online Form
   else if (lower.includes('apply') || lower.includes('form') || lower.includes('register') || lower.includes('submit')) {
     botReply = `<strong>Apply Online for Facility:</strong><br>
-    Click below to navigate directly to our quick online application form.<br><br>
-    <button class="chat-action-btn" onclick="scrollToContactForm()">Go to Application Form</button>`;
+    Click below to open our quick online application form.<br><br>
+    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Go to Application Form</button>`;
 
     followUps = [
       { action: 'apply', label: 'Open Application Form' },
