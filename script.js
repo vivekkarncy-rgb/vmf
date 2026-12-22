@@ -3561,7 +3561,9 @@ function appendInteractiveOptions(options) {
         <span>${opt.label || 'Open Calculator'}</span>
       </button>`;
     }
-    return `<button type="button" class="chat-chip" onclick="handleQuickChip('${opt.key}')">
+    const productKeys = new Set(['invoice', 'po', 'wc', 'products']);
+    const extraClass = productKeys.has(opt.key) ? ' chat-chip-product' : '';
+    return `<button type="button" class="chat-chip${extraClass}" onclick="handleQuickChip('${opt.key}')">
       <span>${opt.label}</span>
     </button>`;
   }).join('');

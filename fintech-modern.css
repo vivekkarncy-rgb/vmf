@@ -3129,6 +3129,14 @@ textarea:focus-visible,
   box-shadow: 0 4px 12px rgba(5, 36, 79, 0.08) !important;
 }
 
+.chat-chip-product {
+  border: 1.5px solid #2D7B39 !important;
+}
+
+.chat-chip-product:hover {
+  border-color: #15803D !important;
+}
+
 .chat-chip-left {
   display: flex;
   align-items: center;
