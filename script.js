@@ -3968,7 +3968,7 @@ function handleChatSubmit(e) {
 
         // 2. Render Confirmation Docket in chat
         const confirmationDocket = `<div class="chat-query-receipt">
-          <div class="chat-receipt-title">Reference Number: ${finalPayload.ticketId}</div>
+          <div class="chat-receipt-title">Reference Number:<span class="chat-receipt-ref">${finalPayload.ticketId}</span></div>
           <p class="chat-receipt-desc">
             Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully sent directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>).
           </p>

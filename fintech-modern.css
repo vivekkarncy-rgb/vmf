@@ -3653,7 +3653,12 @@ section,
   font-size: 14px;
   font-weight: 700;
   color: #05244F;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.chat-receipt-ref {
+  display: block;
+  margin-top: 2px;
 }
 
 .chat-receipt-desc {
