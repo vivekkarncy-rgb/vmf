@@ -1328,7 +1328,7 @@ const roadmapData = {
     badge: "Step 3 of 6 • Underwriting",
     title: "Credit Assessment",
     desc: "Comprehensive appraisal evaluating real cash flows, buyer standing, and historical fulfillment rather than demanding static collateral.",
-    action: "Risk assessment completed within 24–48 business hours."
+    action: "Risk assessment completed within 48–72 business hours."
   },
   4: {
     badge: "Step 4 of 6 • Disclosure",
@@ -3537,7 +3537,7 @@ function handleQuickChip(topic) {
     Convert verified receivables from corporate buyers into immediate capital without waiting 30–120 days.<br><br>
     &bull; <strong>Immediate Advance:</strong> Up to 90% of verified invoice face value.<br>
     &bull; <strong>Tenure Flexibility:</strong> 30 to 120 days aligned with corporate buyer credit terms.<br>
-    &bull; <strong>Rapid Appraisal:</strong> In-principle sanction within 24–48 business hours.<br>
+    &bull; <strong>Rapid Appraisal:</strong> In-principle sanction within 48–72 business hours.<br>
     &bull; <strong>Repayment Mechanism:</strong> Automatic settlement upon buyer invoice realization.<br><br>
     <button class="chat-action-btn" onclick="scrollToContactForm()">Apply for Invoice Financing</button>`;
     
@@ -3569,7 +3569,7 @@ function handleQuickChip(topic) {
     userText = "What is your Working Capital Financing?";
     botReply = `<strong>Structured Working Capital Financing:</strong><br>
     Dependable revolving credit lines designed to bridge operational gaps, manage seasonal inventory, and support regular payroll.<br><br>
-    &bull; <strong>Facility Ticket Sizes:</strong> From ₹5 Lakhs to ₹5 Crores+.<br>
+    &bull; <strong>Facility Ticket Sizes:</strong> From ₹5 Lakhs to ₹5+ Crores.<br>
     &bull; <strong>Transparent Interest:</strong> Interest calculated strictly on the utilized amount, not the sanctioned limit.<br>
     &bull; <strong>Tenure &amp; Renewal:</strong> Flexible short-term cycles with prompt periodic renewals.<br>
     &bull; <strong>Zero Structural Lock-in:</strong> Repay early without punitive exit penalties.<br><br>
@@ -3617,7 +3617,7 @@ function handleQuickChip(topic) {
     userText = "What are the interest rates, charges, and turnaround times?";
     botReply = `<strong>Pricing &amp; Sanction Transparency:</strong><br>
     &bull; <strong>Indicative Interest Rates (ROI):</strong> 9.0% to 20.0% p.a., customized according to transaction risk and buyer credit rating.<br>
-    &bull; <strong>Sanction Turnaround:</strong> In-principle terms within 24 to 48 hours upon documentation receipt.<br>
+    &bull; <strong>Sanction Turnaround:</strong> In-principle terms within 48 to 72 hours upon documentation receipt.<br>
     &bull; <strong>Disbursement:</strong> Immediate credit into verified bank account once agreement is executed.<br>
     &bull; <strong>Full Disclosure:</strong> Zero hidden charges; all fees and processing terms are clearly detailed in your sanction letter.<br><br>
     <button class="chat-action-btn" onclick="scrollToCalculator()">Open ROI Calculator</button>`;
@@ -3631,7 +3631,7 @@ function handleQuickChip(topic) {
   } else if (topic === 'turnaround') {
     userText = "How fast is sanction and disbursement?";
     botReply = `<strong>Sanction &amp; Disbursal Speed:</strong><br>
-    &bull; <strong>In-Principle Sanction:</strong> Delivered within <strong>24 to 48 business hours</strong> upon receipt of primary banking &amp; GST records.<br>
+    &bull; <strong>In-Principle Sanction:</strong> Delivered within <strong>48 to 72 business hours</strong> upon receipt of primary banking &amp; GST records.<br>
     &bull; <strong>Quick Disbursement:</strong> Funds disbursed directly into your business account promptly after verification.<br>
     &bull; <strong>Digital Processing:</strong> Minimum paperwork friction via streamlined underwriting.`;
 
@@ -3888,7 +3888,7 @@ function handleChatSubmit(e) {
   // Conditional Logic Branch 4: Invoice Financing
   else if (lower.includes('invoice') || lower.includes('bill') || lower.includes('receivable') || lower.includes('discount')) {
     botReply = `<strong>Invoice Financing (Receivables Discounting):</strong><br>
-    Advance up to 90% against verified invoices from approved corporate buyers, bridging 30–120 day payment terms with 24–48h disbursal.<br><br>
+    Advance up to 90% against verified invoices from approved corporate buyers, bridging 30–120 day payment terms with 48–72h disbursal.<br><br>
     <button class="chat-action-btn" onclick="scrollToContactForm()">Apply for Invoice Financing</button>`;
 
     followUps = [
@@ -3916,7 +3916,7 @@ function handleChatSubmit(e) {
   // Conditional Logic Branch 6: Working Capital
   else if (lower.includes('working capital') || lower.includes('revolving') || lower.includes('cash flow') || lower.includes('daily') || lower.includes('limit')) {
     botReply = `<strong>Working Capital Financing:</strong><br>
-    Revolving facility from ₹5 Lakhs to ₹5 Crores+ structured around your operational turnover with transparent interest charged only on drawn limits.<br><br>
+    Revolving facility from ₹5 Lakhs to ₹5+ Crores structured around your operational turnover with transparent interest charged only on drawn limits.<br><br>
     <button class="chat-action-btn" onclick="scrollToContactForm()">Check Eligibility</button>`;
 
     followUps = [
@@ -3976,7 +3976,7 @@ function handleChatSubmit(e) {
   // Conditional Logic Branch 10: Sanction Turnaround / Time
   else if (lower.includes('time') || lower.includes('fast') || lower.includes('turnaround') || lower.includes('how long') || lower.includes('disburs') || lower.includes('speed')) {
     botReply = `<strong>Sanction &amp; Disbursement Speed:</strong><br>
-    &bull; Initial appraisal turnaround within <strong>24 to 48 business hours</strong> upon complete documentation.<br>
+    &bull; Initial appraisal turnaround within <strong>48 to 72 business hours</strong> upon complete documentation.<br>
     &bull; Direct disbursal into your verified business bank account promptly upon agreement signing.`;
 
     followUps = [
