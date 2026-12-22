@@ -1371,6 +1371,14 @@ function selectRoadmapStep(stepNum, el) {
 /* ------------------------------------------------------------
    4. Modal Application & Form Submission Handlers
    ------------------------------------------------------------ */
+function updateModalFacilityTitle(val) {
+  const title = document.getElementById('modalFacilityTitle');
+  if (title && val) {
+    title.innerText = 'Apply: ' + val;
+  }
+}
+window.updateModalFacilityTitle = updateModalFacilityTitle;
+
 function openApplyModal(facilityName) {
   const title = document.getElementById('modalFacilityTitle');
   const input = document.getElementById('modalFacilityInput');

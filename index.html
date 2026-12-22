@@ -165,8 +165,8 @@
         </div>
 
         <div class="hero-cta-entrance" style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="#contact" class="btn-cta" style="padding: 12px 24px; font-size: 14px; font-weight: 700; border-radius: 999px; text-decoration: none;"
-            onclick="scrollToContactForm(event)">
+          <a href="javascript:void(0)" class="btn-cta" style="padding: 12px 24px; font-size: 14px; font-weight: 700; border-radius: 999px; text-decoration: none;"
+            onclick="openApplyModal('Invoice Financing')">
             <span>Apply Now</span>
           </a>
           <a href="#products" class="btn-outline"
@@ -1840,11 +1840,10 @@
         <div class="form-group">
           <label for="modalFacilityInput">Selected Facility *</label>
           <select id="modalFacilityInput" class="form-control" aria-label="Selected Financing Facility"
-            style="font-weight: 700; color: var(--navy);" required>
+            style="font-weight: 700; color: var(--navy);" onchange="updateModalFacilityTitle(this.value)" required>
             <option value="Invoice Financing">Invoice Financing</option>
             <option value="Purchase Order Financing">Purchase Order Financing</option>
             <option value="Working Capital Financing">Working Capital Financing</option>
-            <option value="General / Advisory Enquiry">General / Advisory Enquiry</option>
           </select>
         </div>
 

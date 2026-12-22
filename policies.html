@@ -453,11 +453,10 @@
       <form onsubmit="handleModalSubmit(event)">
         <div class="form-group">
           <label for="modalFacilityInput">Selected Facility *</label>
-          <select id="modalFacilityInput" class="form-control" aria-label="Selected Financing Facility" style="font-weight: 700; color: var(--navy);" required>
+          <select id="modalFacilityInput" class="form-control" aria-label="Selected Financing Facility" style="font-weight: 700; color: var(--navy);" onchange="updateModalFacilityTitle(this.value)" required>
             <option value="Invoice Financing">Invoice Financing</option>
             <option value="Purchase Order Financing">Purchase Order Financing</option>
             <option value="Working Capital Financing">Working Capital Financing</option>
-            <option value="General / Advisory Enquiry">General / Advisory Enquiry</option>
           </select>
         </div>
 
