@@ -28,10 +28,13 @@ $smtpPort = (int)($config['port'] ?? 587);
 $smtpUser = $config['username'] ?? 'info@vmffinance.com';
 $smtpPass = $config['password'] ?? '';
 $toEmail  = $config['to'] ?? 'info@vmffinance.com';
+$graphTenant = $config['graph_tenant_id'] ?? '';
+$graphClient = $config['graph_client_id'] ?? '';
+$graphSecret = $config['graph_client_secret'] ?? '';
 
-if (!$smtpUser || !$smtpPass) {
+if (!$smtpUser || (!$smtpPass && (!$graphTenant || !$graphClient || !$graphSecret))) {
     http_response_code(503);
-    echo json_encode(['success' => false, 'message' => 'SMTP credentials missing']);
+    echo json_encode(['success' => false, 'message' => 'Mail credentials missing']);
     exit;
 }
 
@@ -184,6 +187,84 @@ function smtpCmd($fp, $cmd, $expectCode, $redact = false) {
         throw new RuntimeException("SMTP error after [$label]: $resp");
     }
     return $resp;
+}
+
+function sendViaMicrosoftGraph($tenantId, $clientId, $clientSecret, $fromUser, $toEmail, $replyTo, $subject, $htmlBody) {
+    $tokenUrl = "https://login.microsoftonline.com/" . rawurlencode($tenantId) . "/oauth2/v2.0/token";
+    $tokenBody = http_build_query([
+        'client_id' => $clientId,
+        'client_secret' => $clientSecret,
+        'scope' => 'https://graph.microsoft.com/.default',
+        'grant_type' => 'client_credentials'
+    ]);
+
+    $ch = curl_init($tokenUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $tokenBody,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded']
+    ]);
+    $tokenResp = curl_exec($ch);
+    $tokenCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    $tokenData = json_decode((string)$tokenResp, true);
+    if ($tokenCode !== 200 || empty($tokenData['access_token'])) {
+        $err = $tokenData['error_description'] ?? ('HTTP ' . $tokenCode);
+        throw new RuntimeException('Graph token error: ' . $err);
+    }
+
+    $sendUrl = "https://graph.microsoft.com/v1.0/users/" . rawurlencode($fromUser) . "/sendMail";
+    $mailPayload = json_encode([
+        'message' => [
+            'subject' => $subject,
+            'body' => [
+                'contentType' => 'HTML',
+                'content' => $htmlBody
+            ],
+            'toRecipients' => [
+                ['emailAddress' => ['address' => $toEmail]]
+            ],
+            'replyTo' => [
+                ['emailAddress' => ['address' => $replyTo]]
+            ]
+        ],
+        'saveToSentItems' => true
+    ]);
+
+    $ch = curl_init($sendUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $mailPayload,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_HTTPHEADER => [
+            'Authorization: Bearer ' . $tokenData['access_token'],
+            'Content-Type: application/json'
+        ]
+    ]);
+    $sendResp = curl_exec($ch);
+    $sendCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($sendCode < 200 || $sendCode >= 300) {
+        $errData = json_decode((string)$sendResp, true);
+        $errMsg = $errData['error']['message'] ?? ('HTTP ' . $sendCode . ' ' . $sendResp);
+        throw new RuntimeException('Graph sendMail error: ' . $errMsg);
+    }
+}
+
+$graphError = '';
+if ($graphTenant && $graphClient && $graphSecret && function_exists('curl_init')) {
+    try {
+        sendViaMicrosoftGraph($graphTenant, $graphClient, $graphSecret, $smtpUser, $toEmail, $replyTo, $subject, $htmlBody);
+        echo json_encode(['success' => true, 'docket' => $docket, 'transport' => 'microsoft_graph']);
+        exit;
+    } catch (Throwable $ge) {
+        $graphError = $ge->getMessage();
+    }
 }
 
 try {
