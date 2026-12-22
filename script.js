@@ -3649,9 +3649,9 @@ function handleQuickChip(topic) {
         <strong>Phone:</strong> <a href="tel:+919989166675" style="color: #15803D; font-weight: 700; text-decoration: underline;">+91 998 916 6675</a>
         <button class="chat-copy-btn" onclick="copyChatPhone('+919989166675', this)">Copy</button>
       </div>
-      <div class="chat-advisor-row"><strong>Email:</strong> <a href="mailto:credit@vmffinance.com" style="color: #05244F; font-weight: 600;">credit@vmffinance.com</a></div>
+      <div class="chat-advisor-row"><strong>Email:</strong> <a href="mailto:info@vmffinance.com" style="color: #05244F; font-weight: 600;">info@vmffinance.com</a></div>
       <div class="chat-advisor-row"><strong>Operating Hours:</strong> Mon – Fri: 9:30 AM – 6:30 PM IST</div>
-      <div class="chat-advisor-row"><strong>Corporate Office:</strong> Lumbini Avenue, Gachibowli, Hyderabad – 500032</div>
+      <div class="chat-advisor-row"><strong>Corporate Office:</strong> Plot No 754, 1st Floor, DBK Heights, Road No-38, Sri Swamy Ayyappa Society, Hyderabad Telangana 500081 India.</div>
     </div>
     <a href="tel:+919989166675" class="chat-call-direct-btn">
       <span>Call +91 998 916 6675 Now</span>
@@ -3806,7 +3806,7 @@ function handleChatSubmit(e) {
         <div class="chat-receipt-badge">Query Delivered to Team</div>
         <div class="chat-receipt-title">Reference Docket: ${finalPayload.ticketId}</div>
         <p class="chat-receipt-desc">
-          Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully transmitted directly to the VMF Credit &amp; Underwriting Team (<strong>credit@vmffinance.com</strong>). An underwriting officer will review your details and connect with you within 2 business hours.
+          Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully transmitted directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>). An underwriting officer will review your details and connect with you within 2 business hours.
         </p>
         <div class="chat-receipt-details">
           <div><strong>Full Name:</strong> ${escapeHtml(finalPayload.name)}</div>
@@ -3855,7 +3855,7 @@ function handleChatSubmit(e) {
         <strong>Direct Line:</strong> <a href="tel:+919989166675" style="color: #15803D; font-weight: 700;">+91 998 916 6675</a>
         <button class="chat-copy-btn" onclick="copyChatPhone('+919989166675', this)">Copy</button>
       </div>
-      <div class="chat-advisor-row"><strong>Email:</strong> <a href="mailto:credit@vmffinance.com" style="color: #05244F;">credit@vmffinance.com</a></div>
+      <div class="chat-advisor-row"><strong>Email:</strong> <a href="mailto:info@vmffinance.com" style="color: #05244F;">info@vmffinance.com</a></div>
       <div class="chat-advisor-row"><strong>Desk Hours:</strong> Mon – Fri: 9:30 AM – 6:30 PM IST</div>
     </div>
     <a href="tel:+919989166675" class="chat-call-direct-btn">
