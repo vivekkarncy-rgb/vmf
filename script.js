@@ -1489,6 +1489,25 @@ function validatePhone(phone, countryCode = '+91') {
   return '';
 }
 
+const VMF_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/info@vmffinance.com';
+
+async function sendVmfEnquiryEmail(payload) {
+  try {
+    const res = await fetch(VMF_EMAIL_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  } catch (err) {
+    console.warn('[VMF Mail] Network/delivery fallback:', err);
+    return null;
+  }
+}
+
 function handleContactSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('contactForm');
@@ -1584,14 +1603,26 @@ function handleContactSubmit(e) {
     btn.innerHTML = `<span class="contact-spinner"></span> <span>Registering Application...</span>`;
   }
 
-  // Submit and show confirmation docket
-  setTimeout(() => {
+  const randNum = Math.floor(1000 + Math.random() * 9000);
+  const ref = 'VMF-APP-' + new Date().getFullYear() + '-' + randNum;
+  const businessName = document.getElementById('contactBusiness')?.value.trim() || 'Not Provided';
+
+  sendVmfEnquiryEmail({
+    _subject: `New VMF Enquiry (${typeSelect.value}) - ${ref}`,
+    _replyto: emailInput.value.trim(),
+    _template: 'table',
+    Reference_Docket: ref,
+    Full_Name: nameInput.value.trim(),
+    Work_Email: emailInput.value.trim(),
+    Phone_Number: `${countryCode} ${phoneInput.value.trim()}`,
+    Business_Entity: businessName,
+    Financing_Facility: typeSelect.value,
+    Requirement_Details: msgInput.value.trim()
+  }).finally(() => {
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = originalHTML;
     }
-    const randNum = Math.floor(1000 + Math.random() * 9000);
-    const ref = 'VMF-APP-' + new Date().getFullYear() + '-' + randNum;
     showSuccess(ref);
     form.reset();
 
@@ -1600,7 +1631,7 @@ function handleContactSubmit(e) {
     [errName, errEmail, errPhone, errType, errMsg, errConsent].forEach(el => {
       if (el) el.classList.remove('visible');
     });
-  }, 700);
+  });
 }
 
 // Attach real-time validation listeners
@@ -1810,18 +1841,44 @@ function handleModalSubmit(e) {
     return;
   }
 
-  if (form) form.reset();
-  [
-    [busInput, errBus],
-    [personInput, errPerson],
-    [phoneInput, errPhone],
-    [fundInput, errFund]
-  ].forEach(([el, errEl]) => resetValidationState(el, errEl));
-
-  closeAppModal();
   const randNum = Math.floor(1000 + Math.random() * 9000);
   const ref = 'VMF-APP-' + new Date().getFullYear() + '-' + randNum;
-  showSuccess(ref);
+  const selectedFacility = document.getElementById('modalFacilityInput')?.value || 'MSME Financing';
+  const cityState = document.getElementById('mCity')?.value.trim() || 'Not Provided';
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span class="contact-spinner"></span> <span>Submitting...</span>`;
+  }
+
+  sendVmfEnquiryEmail({
+    _subject: `New VMF Application (${selectedFacility}) - ${ref}`,
+    _template: 'table',
+    Reference_Docket: ref,
+    Selected_Facility: selectedFacility,
+    Business_Name: busInput.value.trim(),
+    Contact_Person: personInput.value.trim(),
+    Phone_Number: phoneInput.value.trim(),
+    Required_Funding_Amount: fundInput.value.trim(),
+    City_State: cityState
+  }).finally(() => {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHTML;
+    }
+    if (form) form.reset();
+    [
+      [busInput, errBus],
+      [personInput, errPerson],
+      [phoneInput, errPhone],
+      [fundInput, errFund]
+    ].forEach(([el, errEl]) => resetValidationState(el, errEl));
+
+    closeAppModal();
+    showSuccess(ref);
+  });
 }
 
 /* ==========================================================================
@@ -3814,15 +3871,17 @@ function handleChatSubmit(e) {
         console.warn('[Chatbot] LocalStorage save warning:', err);
       }
 
-      // 2. Dispatch to admin backend API
-      fetch('/api/admin/query', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(finalPayload)
-      }).then(res => res.json()).then(data => {
-        console.log('[VMF TEAM] Query successfully logged on server:', data);
-      }).catch(err => {
-        console.log('[VMF TEAM] Query recorded in browser:', finalPayload);
+      // 2. Dispatch email to info@vmffinance.com
+      sendVmfEnquiryEmail({
+        _subject: `New Chatbot Query - ${finalPayload.ticketId}`,
+        _replyto: finalPayload.email,
+        _template: 'table',
+        Reference_Docket: finalPayload.ticketId,
+        Full_Name: finalPayload.name,
+        Email_Address: finalPayload.email,
+        Phone_Number: `+91 ${finalPayload.phone}`,
+        Requirement: finalPayload.message,
+        Transmitted_At: finalPayload.displayTime
       });
 
       // 3. Render Confirmation Docket in chat
