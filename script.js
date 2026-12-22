@@ -1376,8 +1376,17 @@ function openApplyModal(facilityName) {
   const input = document.getElementById('modalFacilityInput');
   const modal = document.getElementById('appModal');
 
-  if (title) title.innerText = 'Apply: ' + facilityName;
-  if (input) input.value = facilityName;
+  let selectedVal = facilityName || 'Invoice Financing';
+  if (input && input.tagName === 'SELECT') {
+    const opts = Array.from(input.options).map(o => o.value);
+    const matched = opts.find(v => selectedVal === v || selectedVal.startsWith(v));
+    selectedVal = matched || opts[0] || 'Invoice Financing';
+    input.value = selectedVal;
+  } else if (input) {
+    input.value = selectedVal;
+  }
+
+  if (title) title.innerText = 'Apply: ' + selectedVal;
   if (modal) modal.classList.add('open');
 }
 
@@ -1727,6 +1736,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mFund) {
     mFund.addEventListener('change', () => {
       if (mFund.value) clearFieldError(mFund, errMFund);
+    });
+  }
+  const mFacility = document.getElementById('modalFacilityInput');
+  if (mFacility) {
+    mFacility.addEventListener('change', () => {
+      const title = document.getElementById('modalFacilityTitle');
+      if (title && mFacility.value) title.innerText = 'Apply: ' + mFacility.value;
     });
   }
 });
