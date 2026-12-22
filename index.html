@@ -1860,7 +1860,15 @@
           </div>
           <div class="form-group">
             <label for="mFundingAmt">Required Funding Amount *</label>
-            <input type="text" id="mFundingAmt" class="form-control" placeholder="e.g. ₹ 45 Lakhs" required>
+            <select id="mFundingAmt" class="form-control" required>
+              <option value="" disabled selected>Select Funding Amount *</option>
+              <option value="₹5 Lakhs – ₹15 Lakhs">₹5 Lakhs – ₹15 Lakhs</option>
+              <option value="₹15 Lakhs – ₹25 Lakhs">₹15 Lakhs – ₹25 Lakhs</option>
+              <option value="₹25 Lakhs – ₹50 Lakhs">₹25 Lakhs – ₹50 Lakhs</option>
+              <option value="₹50 Lakhs – ₹1 Crore">₹50 Lakhs – ₹1 Crore</option>
+              <option value="₹1 Crore – ₹3 Crores">₹1 Crore – ₹3 Crores</option>
+              <option value="₹3 Crores – ₹5 Crores+">₹3 Crores – ₹5 Crores+</option>
+            </select>
           </div>
         </div>
 
