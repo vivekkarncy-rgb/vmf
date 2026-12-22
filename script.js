@@ -3681,8 +3681,8 @@ function handleQuickChip(topic) {
       { action: 'cancel_query', label: 'Cancel & Back to List' }
     ];
   } else if (topic === 'invoice') {
-    userText = "Tell me about Invoice Financing (Receivables Discounting)";
-    botReply = `<strong>Invoice Financing (Receivables Discounting):</strong><br>
+    userText = "Tell me about Invoice Financing";
+    botReply = `<strong>Invoice Financing:</strong><br>
     Convert verified receivables from corporate buyers into immediate capital without waiting 30–90 days.<br><br>
     &bull; <strong>Immediate Advance:</strong> Up to 90% of verified invoice face value.<br>
     &bull; <strong>Tenure Flexibility:</strong> 30 to 90 days aligned with corporate buyer credit terms.<br>
@@ -4015,7 +4015,7 @@ function handleChatSubmit(e) {
   }
   // Conditional Logic Branch 4: Invoice Financing
   else if (lower.includes('invoice') || lower.includes('bill') || lower.includes('receivable') || lower.includes('discount')) {
-    botReply = `<strong>Invoice Financing (Receivables Discounting):</strong><br>
+    botReply = `<strong>Invoice Financing:</strong><br>
     Advance up to 90% against verified invoices from approved corporate buyers, bridging 30–90 day payment terms with 48–72h disbursal.<br><br>
     <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Apply for Invoice Financing</button>`;
 
