@@ -1509,14 +1509,19 @@ const VMF_PHP_ENDPOINT = 'send-mail.php';
 const VMF_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/info@vmffinance.com';
 
 let _vmfRefCounter = 0;
-function generateUniqueRef() {
-  _vmfRefCounter = (_vmfRefCounter + 1) % 100;
-  const now = new Date();
-  const yr = now.getFullYear();
-  const ts = Date.now().toString(36).toUpperCase().slice(-4);
-  const rand = Math.floor(10 + Math.random() * 90);
-  const seq = String(_vmfRefCounter).padStart(2, '0');
-  return `VMF-${yr}-${ts}${rand}${seq}`;
+function generateUniqueRef(channelCode = 'CF') {
+  const yr = new Date().getFullYear();
+  const code = ['CF', 'CB', 'PF'].includes(channelCode) ? channelCode : 'CF';
+  let seq = 1;
+  try {
+    const key = `vmf_ref_seq_${yr}_${code}`;
+    seq = (parseInt(localStorage.getItem(key) || '0', 10) || 0) + 1;
+    localStorage.setItem(key, String(seq));
+  } catch (_) {
+    _vmfRefCounter = (_vmfRefCounter + 1) % 100000;
+    seq = _vmfRefCounter || 1;
+  }
+  return `VMF-${yr}-${code}-${String(seq).padStart(5, '0')}`;
 }
 
 async function sendVmfEnquiryEmail(payload) {
@@ -1648,7 +1653,8 @@ function handleContactSubmit(e) {
     btn.innerHTML = `<span class="contact-spinner"></span> <span>Registering Application...</span>`;
   }
 
-  const ref = generateUniqueRef();
+  const ref = generateUniqueRef('CF');
+  let resolvedRef = ref;
   const businessName = document.getElementById('contactBusiness')?.value.trim() || 'Not Provided';
 
   sendVmfEnquiryEmail({
@@ -1656,6 +1662,7 @@ function handleContactSubmit(e) {
     _replyto: emailInput.value.trim(),
     _template: 'table',
     Channel: 'Website Contact Form',
+    Channel_Code: 'CF',
     Reference_Number: ref,
     Full_Name: nameInput.value.trim(),
     Work_Email: emailInput.value.trim(),
@@ -1663,12 +1670,14 @@ function handleContactSubmit(e) {
     Business_Entity: businessName,
     Financing_Facility: typeSelect.value,
     Requirement_Details: msgInput.value.trim()
+  }).then(res => {
+    if (res && res.docket) resolvedRef = res.docket;
   }).finally(() => {
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = originalHTML;
     }
-    showSuccess(ref);
+    showSuccess(resolvedRef);
     form.reset();
 
     // Reset visual validation classes
@@ -1886,7 +1895,8 @@ function handleModalSubmit(e) {
     return;
   }
 
-  const ref = generateUniqueRef();
+  const ref = generateUniqueRef('PF');
+  let resolvedRef = ref;
   const selectedFacility = document.getElementById('modalFacilityInput')?.value || 'MSME Financing';
   const cityState = document.getElementById('mCity')?.value.trim() || 'Not Provided';
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
@@ -1901,6 +1911,7 @@ function handleModalSubmit(e) {
     _subject: `New VMF Enquiry (${selectedFacility}) - ${ref}`,
     _template: 'table',
     Channel: 'Application Popup',
+    Channel_Code: 'PF',
     Reference_Number: ref,
     Selected_Facility: selectedFacility,
     Business_Name: busInput.value.trim(),
@@ -1908,6 +1919,8 @@ function handleModalSubmit(e) {
     Phone_Number: phoneInput.value.trim(),
     Required_Funding_Amount: fundInput.value.trim(),
     City_State: cityState
+  }).then(res => {
+    if (res && res.docket) resolvedRef = res.docket;
   }).finally(() => {
     if (submitBtn) {
       submitBtn.disabled = false;
@@ -1922,7 +1935,7 @@ function handleModalSubmit(e) {
     ].forEach(([el, errEl]) => resetValidationState(el, errEl));
 
     closeAppModal();
-    showSuccess(ref);
+    showSuccess(resolvedRef);
   });
 }
 
@@ -3912,7 +3925,7 @@ function handleChatSubmit(e) {
       chatQuerySession.data.message = q;
 
       const finalPayload = {
-        ticketId: generateUniqueRef(),
+        ticketId: generateUniqueRef('CB'),
         name: chatQuerySession.data.name,
         email: chatQuerySession.data.email,
         phone: chatQuerySession.data.phone,
@@ -3926,52 +3939,55 @@ function handleChatSubmit(e) {
       chatQuerySession.active = false;
       chatQuerySession.step = 0;
       resetChatPlaceholder();
+      showTypingIndicator();
 
-      // 1. Persist to localStorage
-      try {
-        const existing = JSON.parse(localStorage.getItem('vmf_admin_queries') || '[]');
-        existing.unshift(finalPayload);
-        localStorage.setItem('vmf_admin_queries', JSON.stringify(existing));
-      } catch (err) {
-        console.warn('[Chatbot] LocalStorage save warning:', err);
-      }
-
-      // 2. Dispatch email to info@vmffinance.com
+      // Dispatch email to info@vmffinance.com and use server-assigned sequential reference
       sendVmfEnquiryEmail({
         _subject: `New Chatbot Query - ${finalPayload.ticketId}`,
         _replyto: finalPayload.email,
         _template: 'table',
         Channel: 'Support Chatbot',
+        Channel_Code: 'CB',
         Reference_Number: finalPayload.ticketId,
         Full_Name: finalPayload.name,
         Email_Address: finalPayload.email,
         Phone_Number: `+91 ${finalPayload.phone}`,
         Requirement: finalPayload.message,
         Transmitted_At: finalPayload.displayTime
+      }).then(res => {
+        if (res && res.docket) finalPayload.ticketId = res.docket;
+      }).finally(() => {
+        // 1. Persist to localStorage
+        try {
+          const existing = JSON.parse(localStorage.getItem('vmf_admin_queries') || '[]');
+          existing.unshift(finalPayload);
+          localStorage.setItem('vmf_admin_queries', JSON.stringify(existing));
+        } catch (err) {
+          console.warn('[Chatbot] LocalStorage save warning:', err);
+        }
+
+        // 2. Render Confirmation Docket in chat
+        const confirmationDocket = `<div class="chat-query-receipt">
+          <div class="chat-receipt-title">Reference Number: ${finalPayload.ticketId}</div>
+          <p class="chat-receipt-desc">
+            Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully transmitted directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>). An underwriting officer will review your details and connect with you within 2 business hours.
+          </p>
+          <div class="chat-receipt-details">
+            <div><strong>Full Name:</strong> ${escapeHtml(finalPayload.name)}</div>
+            <div><strong>Email Address:</strong> ${escapeHtml(finalPayload.email)}</div>
+            <div><strong>Phone Number:</strong> +91 ${escapeHtml(finalPayload.phone)}</div>
+            <div><strong>Requirement:</strong> "${escapeHtml(finalPayload.message)}"</div>
+            <div><strong>Transmitted At:</strong> ${finalPayload.displayTime}</div>
+            <div><strong>Status:</strong> Assigned to Credit Underwriting Officer</div>
+          </div>
+        </div>`;
+
+        sendBotReply(confirmationDocket, [
+          { key: 'query', label: 'Send Another Query' },
+          { action: 'call', label: 'Call Now (+91 998 916 6675)' },
+          { action: 'main_menu', label: 'Back to List' }
+        ], 200);
       });
-
-      // 3. Render Confirmation Docket in chat
-      const confirmationDocket = `<div class="chat-query-receipt">
-        <div class="chat-receipt-badge">Query Delivered to Team</div>
-        <div class="chat-receipt-title">Reference Number: ${finalPayload.ticketId}</div>
-        <p class="chat-receipt-desc">
-          Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully transmitted directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>). An underwriting officer will review your details and connect with you within 2 business hours.
-        </p>
-        <div class="chat-receipt-details">
-          <div><strong>Full Name:</strong> ${escapeHtml(finalPayload.name)}</div>
-          <div><strong>Email Address:</strong> ${escapeHtml(finalPayload.email)}</div>
-          <div><strong>Phone Number:</strong> +91 ${escapeHtml(finalPayload.phone)}</div>
-          <div><strong>Requirement:</strong> "${escapeHtml(finalPayload.message)}"</div>
-          <div><strong>Transmitted At:</strong> ${finalPayload.displayTime}</div>
-          <div><strong>Status:</strong> Assigned to Credit Underwriting Officer</div>
-        </div>
-      </div>`;
-
-      sendBotReply(confirmationDocket, [
-        { key: 'query', label: 'Send Another Query' },
-        { action: 'call', label: 'Call Now (+91 998 916 6675)' },
-        { action: 'main_menu', label: 'Back to List' }
-      ], 600);
       return;
     }
   }

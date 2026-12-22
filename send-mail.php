@@ -48,12 +48,48 @@ $replyTo = isset($data['_replyto']) && filter_var($data['_replyto'], FILTER_VALI
     ? $data['_replyto']
     : $toEmail;
 $channel = isset($data['Channel']) ? htmlspecialchars($data['Channel'], ENT_QUOTES, 'UTF-8') : 'Website Enquiry';
-$docket  = isset($data['Reference_Number']) ? htmlspecialchars($data['Reference_Number'], ENT_QUOTES, 'UTF-8') : ('VMF-' . date('Y') . '-' . rand(100000, 999999));
 
 date_default_timezone_set('Asia/Kolkata');
+$year = date('Y');
 $submittedAt = date('d M Y, h:i A') . ' IST';
 
-$skipKeys = ['_subject', '_replyto', '_template', 'Channel', 'Reference_Number'];
+$rawCode = isset($data['Channel_Code']) ? strtoupper(trim((string)$data['Channel_Code'])) : '';
+if (!in_array($rawCode, ['CF', 'CB', 'PF'], true)) {
+    if (stripos($channel, 'Chatbot') !== false) {
+        $rawCode = 'CB';
+    } elseif (stripos($channel, 'Popup') !== false || stripos($channel, 'Product') !== false) {
+        $rawCode = 'PF';
+    } else {
+        $rawCode = 'CF';
+    }
+}
+
+function nextVmfReference($dir, $year, $code) {
+    $counterFile = $dir . '/ref-counters.json';
+    $key = $year . '_' . $code;
+    $fp = @fopen($counterFile, 'c+');
+    if ($fp && flock($fp, LOCK_EX)) {
+        $rawJson = stream_get_contents($fp);
+        $counters = json_decode($rawJson ?: '{}', true);
+        if (!is_array($counters)) $counters = [];
+        $seq = isset($counters[$key]) ? ((int)$counters[$key] + 1) : 1;
+        $counters[$key] = $seq;
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($counters, JSON_PRETTY_PRINT));
+        fflush($fp);
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        return sprintf('VMF-%s-%s-%05d', $year, $code, $seq);
+    }
+    if ($fp) fclose($fp);
+    return sprintf('VMF-%s-%s-%05d', $year, $code, 1);
+}
+
+$docket = nextVmfReference(__DIR__, $year, $rawCode);
+$subject = preg_replace('/VMF-\d{4}-[A-Z0-9-]+$/', $docket, $subject);
+
+$skipKeys = ['_subject', '_replyto', '_template', 'Channel', 'Channel_Code', 'Reference_Number'];
 $rowsHtml = '';
 foreach ($data as $key => $val) {
     if (in_array($key, $skipKeys, true)) continue;

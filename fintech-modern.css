@@ -3623,12 +3623,18 @@ section,
   transform: none;
 }
 
+.bot-msg .chat-bubble:has(.chat-query-receipt) {
+  background: #F0FDF4 !important;
+  border: none !important;
+  padding: 14px 16px !important;
+}
+
 .chat-query-receipt {
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  border-radius: 12px;
-  padding: 14px;
-  margin: 10px 0 6px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
   text-align: left;
 }
 
