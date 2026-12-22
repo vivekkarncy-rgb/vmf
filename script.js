@@ -3720,11 +3720,9 @@ function handleQuickChip(topic) {
     &bull; <strong>Indicative Interest Rates (ROI):</strong> 9.0% to 20.0% p.a., customized according to transaction risk and buyer credit rating.<br>
     &bull; <strong>Sanction Turnaround:</strong> In-principle terms within 48 to 72 hours upon documentation receipt.<br>
     &bull; <strong>Disbursement:</strong> Immediate credit into verified bank account once agreement is executed.<br>
-    &bull; <strong>Full Disclosure:</strong> Zero hidden charges; all fees and processing terms are clearly detailed in your sanction letter.<br><br>
-    <button class="chat-action-btn" onclick="scrollToCalculator()">Open ROI Calculator</button>`;
+    &bull; <strong>Full Disclosure:</strong> Zero hidden charges; all fees and processing terms are clearly detailed in your sanction letter.`;
 
     followUps = [
-      { action: 'calc', label: 'Calculate Terms in Calculator' },
       { key: 'query', label: 'Send a Query to Team' },
       { action: 'call', label: 'Call Now for Custom Quote' },
       { action: 'main_menu', label: 'Back to List' }
