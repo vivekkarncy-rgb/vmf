@@ -3330,7 +3330,7 @@ function showTypingIndicator() {
   typingDiv.className = 'chat-msg bot-msg';
   typingDiv.id = 'chatTypingIndicator';
   typingDiv.innerHTML = `
-    <div class="chat-typing-bubble" aria-label="Underwriting Desk is typing">
+    <div class="chat-typing-bubble" aria-label="VMF Support Desk is typing">
       <span class="chat-typing-dot"></span>
       <span class="chat-typing-dot"></span>
       <span class="chat-typing-dot"></span>
@@ -3465,7 +3465,7 @@ function showChatMainMenu(echoUser = true) {
     appendChatMsg('user', 'Back to List');
   }
   
-  const botIntro = `<strong>VMF Credit &amp; Underwriting Desk:</strong><br>
+  const botIntro = `<strong>VMF Support Desk:</strong><br>
   Select any credit solution or support topic below, or type your custom inquiry:`;
 
   const mainFollowUps = [
@@ -3594,7 +3594,7 @@ function handleQuickChip(topic) {
     followUps = [
       { action: 'apply', label: 'Fill Eligibility Form' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Underwriting Desk' },
+      { action: 'call', label: 'Call Support Desk' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'rates') {
@@ -3640,8 +3640,8 @@ function handleQuickChip(topic) {
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'agent' || topic === 'call') {
-    userText = "Connect me with Underwriting Desk / Call Now";
-    botReply = `<strong>VMF Commercial Credit &amp; Underwriting Desk:</strong><br>
+    userText = "Connect me with VMF Support Desk / Call Now";
+    botReply = `<strong>VMF Support Desk:</strong><br>
     Our commercial credit officers are on duty to review your business requirement directly.<br><br>
     <div class="chat-advisor-card">
       <div style="font-weight: 700; color: #05244F; font-size: 14.5px; margin-bottom: 4px;">Direct Underwriting Line</div>
@@ -3847,7 +3847,7 @@ function handleChatSubmit(e) {
 
   // Conditional Logic Branch 3: Call / Agent / Phone / Human
   if (lower.includes('call') || lower.includes('agent') || lower.includes('human') || lower.includes('phone') || lower.includes('talk') || lower.includes('speak') || lower.includes('number') || lower.includes('officer') || lower.includes('dial') || lower.includes('contact')) {
-    botReply = `<strong>Connecting to VMF Credit &amp; Underwriting Desk:</strong><br>
+    botReply = `<strong>Connecting to VMF Support Desk:</strong><br>
     Our commercial credit officers are ready to assist you directly:<br><br>
     <div class="chat-advisor-card">
       <div style="font-weight: 700; color: #05244F; font-size: 14.5px;">Underwriting &amp; Commercial Lending Desk</div>
@@ -3939,7 +3939,7 @@ function handleChatSubmit(e) {
     followUps = [
       { action: 'apply', label: 'Fill Eligibility Form' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Underwriting Desk' },
+      { action: 'call', label: 'Call Support Desk' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -4013,7 +4013,7 @@ function handleChatSubmit(e) {
   // Fallback
   else {
     botReply = `Thank you for your inquiry! VMF Finance Limited provides institutional <strong>Invoice Financing</strong>, <strong>PO Financing</strong>, and <strong>Working Capital Financing</strong> for MSMEs.<br><br>
-    Please select an option below, send a query directly to our team, or call our underwriting desk:`;
+    Please select an option below, send a query directly to our team, or call our support desk:`;
 
     followUps = [
       { key: 'invoice', label: 'Invoice Financing' },
