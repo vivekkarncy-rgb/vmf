@@ -2283,9 +2283,9 @@ function initNavScrollSpy() {
 /* ------------------------------------------------------------
    8. Board of Directors & KMP: Member Data & LinkedIn Configuration
    Add or update member LinkedIn profile URLs below:
-   1. Siva Krishna Kolli — [PASTE_LINKEDIN_PROFILE_URL]
-   2. Raj Sekhar Aluri — [PASTE_LINKEDIN_PROFILE_URL]
-   3. Srinivasa Rao Palla — [PASTE_LINKEDIN_PROFILE_URL]
+   1. Siva Krishna Kolli — https://www.linkedin.com/in/krishnaskolli/
+   2. Raj Sekhar Aluri — https://www.linkedin.com/in/rajasekharaluri/
+   3. Srinivasa Rao Palla — https://www.linkedin.com/in/srinivas-palla-802a9328/
 
    Rule: If a valid profile URL is missing or set to placeholder,
    that member's LinkedIn icon is automatically hidden.
@@ -2294,17 +2294,17 @@ const GOVERNANCE_MEMBERS_DATA = [
   {
     name: "Siva Krishna Kolli",
     role: "CEO & Managing Director",
-    linkedinUrl: "[PASTE_LINKEDIN_PROFILE_URL]"
+    linkedinUrl: "https://www.linkedin.com/in/krishnaskolli/"
   },
   {
     name: "Raj Sekhar Aluri",
     role: "Chief Operating Officer (COO)",
-    linkedinUrl: "[PASTE_LINKEDIN_PROFILE_URL]"
+    linkedinUrl: "https://www.linkedin.com/in/rajasekharaluri/"
   },
   {
     name: "Srinivasa Rao Palla",
     role: "Head of Credit & Compliance Officer",
-    linkedinUrl: "[PASTE_LINKEDIN_PROFILE_URL]"
+    linkedinUrl: "https://www.linkedin.com/in/srinivas-palla-802a9328/"
   }
 ];
 
