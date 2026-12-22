@@ -3736,7 +3736,7 @@ function handleQuickChip(topic) {
     userText = "What is your Working Capital Financing?";
     botReply = `<strong>Structured Working Capital Financing:</strong><br>
     Dependable revolving credit lines designed to bridge operational gaps, manage seasonal inventory, and support regular payroll.<br><br>
-    &bull; <strong>Facility Ticket Sizes:</strong> From ₹5 Lakhs to ₹5+ Crores.<br>
+    &bull; <strong>Facility Ticket Sizes:</strong> Funding up to ₹5+ Crores within 72 hours, subject to eligibility and approval.<br>
     &bull; <strong>Transparent Interest:</strong> Interest calculated strictly on the utilized amount, not the sanctioned limit.<br>
     &bull; <strong>Tenure &amp; Renewal:</strong> Flexible short-term cycles with prompt periodic renewals.<br>
     &bull; <strong>Zero Structural Lock-in:</strong> Repay early without punitive exit penalties.<br><br>
@@ -4068,7 +4068,7 @@ function handleChatSubmit(e) {
   // Conditional Logic Branch 6: Working Capital
   else if (lower.includes('working capital') || lower.includes('revolving') || lower.includes('cash flow') || lower.includes('daily') || lower.includes('limit')) {
     botReply = `<strong>Working Capital Financing:</strong><br>
-    Revolving facility from ₹5 Lakhs to ₹5+ Crores structured around your operational turnover with transparent interest charged only on drawn limits.<br><br>
+    Revolving working capital facility structured around your operational turnover with transparent interest charged only on drawn limits. Funding up to ₹5+ Crores within 72 hours, subject to eligibility and approval.<br><br>
     <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Working Capital Financing')">Check Eligibility</button>`;
 
     followUps = [
