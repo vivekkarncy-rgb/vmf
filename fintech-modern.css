@@ -3654,9 +3654,13 @@ section,
     margin-bottom: 11px !important;
   }
 
-  #appModal .form-control {
-    padding: 9px 12px !important;
-    font-size: 13px !important;
+  #appModal .form-control,
+  .modal-dialog .form-control {
+    min-height: 48px !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
   }
 
   #appModalForm > div:last-child {
