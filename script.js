@@ -227,12 +227,8 @@ function openExploreStepsModal(key) {
   const modal = document.getElementById('exploreStepsModal');
   if (modal) {
     modal.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
   }
-  // Pause Lenis smooth-scroll so modal wheel & trackpad events scroll natively
-  if (typeof lenis !== 'undefined' && lenis) {
-    try { lenis.stop(); } catch (err) {}
-  }
+  if (typeof lockPageScroll === 'function') lockPageScroll();
   // Reset scroll position to top
   const expBody = document.getElementById('expModalBody');
   if (expBody) {
@@ -244,12 +240,8 @@ function closeExploreStepsModal() {
   const modal = document.getElementById('exploreStepsModal');
   if (modal) {
     modal.style.display = 'none';
-    document.body.style.overflow = '';
   }
-  // Resume Lenis smooth-scroll on main page
-  if (typeof lenis !== 'undefined' && lenis) {
-    try { lenis.start(); } catch (err) {}
-  }
+  if (typeof unlockPageScroll === 'function') unlockPageScroll();
 }
 
 function closeExploreStepsModalOnBackdrop(e) {
@@ -1153,10 +1145,7 @@ function openPolicyModal(policyId) {
 
   if (modal) {
     modal.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-    if (typeof lenis !== 'undefined' && lenis) {
-      try { lenis.stop(); } catch (err) {}
-    }
+    if (typeof lockPageScroll === 'function') lockPageScroll();
   }
 }
 
@@ -1195,10 +1184,7 @@ function closePolicyModal() {
   const modal = document.getElementById('policyModal');
   if (modal) {
     modal.style.display = 'none';
-    document.body.style.overflow = '';
-    if (typeof lenis !== 'undefined' && lenis) {
-      try { lenis.start(); } catch (err) {}
-    }
+    if (typeof unlockPageScroll === 'function') unlockPageScroll();
   }
 }
 
@@ -1371,6 +1357,32 @@ function selectRoadmapStep(stepNum, el) {
 /* ------------------------------------------------------------
    4. Modal Application & Form Submission Handlers
    ------------------------------------------------------------ */
+function lockPageScroll() {
+  document.documentElement.classList.add('modal-scroll-locked');
+  document.body.classList.add('modal-scroll-locked');
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  if (typeof lenis !== 'undefined' && lenis) {
+    try { lenis.stop(); } catch (err) {}
+  }
+}
+
+function unlockPageScroll() {
+  const policyOpen = document.getElementById('policyModal')?.style.display === 'flex';
+  const exploreOpen = document.getElementById('exploreStepsModal')?.style.display === 'flex';
+  const appOpen = document.getElementById('appModal')?.classList.contains('open');
+  const successOpen = document.getElementById('successModal')?.classList.contains('open');
+  if (policyOpen || exploreOpen || appOpen || successOpen) return;
+
+  document.documentElement.classList.remove('modal-scroll-locked');
+  document.body.classList.remove('modal-scroll-locked');
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+  if (typeof lenis !== 'undefined' && lenis) {
+    try { lenis.start(); } catch (err) {}
+  }
+}
+
 function updateModalFacilityTitle(val) {
   const title = document.getElementById('modalFacilityTitle');
   if (title && val) {
@@ -1396,11 +1408,13 @@ function openApplyModal(facilityName) {
 
   if (title) title.innerText = 'Apply: ' + selectedVal;
   if (modal) modal.classList.add('open');
+  lockPageScroll();
 }
 
 function closeAppModal() {
   const modal = document.getElementById('appModal');
   if (modal) modal.classList.remove('open');
+  unlockPageScroll();
 }
 
 function closeModalOnBackdrop(e) {
@@ -1415,11 +1429,13 @@ function showSuccess(refId) {
   const modal = document.getElementById('successModal');
   if (docketEl) docketEl.innerText = refId;
   if (modal) modal.classList.add('open');
+  lockPageScroll();
 }
 
 function closeSuccessModal() {
   const modal = document.getElementById('successModal');
   if (modal) modal.classList.remove('open');
+  unlockPageScroll();
 }
 
 function handleFormSubmit(e) {

@@ -3661,3 +3661,21 @@ section,
     max-height: 80dvh !important;
   }
 }
+
+/* Lock background scroll cleanly while any popup is open */
+html.modal-scroll-locked,
+body.modal-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+.modal-backdrop {
+  overscroll-behavior: contain !important;
+}
+
+.modal-dialog,
+.explore-modal-body,
+.policy-modal-body {
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch;
+}
