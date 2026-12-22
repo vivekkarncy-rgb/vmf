@@ -3700,8 +3700,7 @@ function handleQuickChip(topic) {
     &bull; <strong>2. Promoter KYC:</strong> PAN, Aadhaar of Directors / Partners.<br>
     &bull; <strong>3. Financial Records:</strong> Last 12 months GST returns (GSTR-3B &amp; GSTR-1), 6–12 months primary bank statements.<br>
     &bull; <strong>4. Financial Statements:</strong> Audited Balance Sheets and P&amp;L accounts for the last 2 financial years.<br>
-    &bull; <strong>5. Commercial Trade Proof:</strong> Invoices with proof of delivery or verified Purchase Orders from buyers.<br><br>
-    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Submit Documents Online</button>`;
+    &bull; <strong>5. Commercial Trade Proof:</strong> Invoices with proof of delivery or verified Purchase Orders from buyers.`;
 
     followUps = [
       { action: 'apply', label: 'Start Application' },
@@ -4031,7 +4030,6 @@ function handleChatSubmit(e) {
     <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Upload / Apply</button>`;
 
     followUps = [
-      { action: 'apply', label: 'Submit Documents Online' },
       { key: 'query', label: 'Send a Query to Team' },
       { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
