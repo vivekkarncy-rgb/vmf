@@ -36,7 +36,7 @@ The website is fully configured with [`vercel.json`](./vercel.json) for automati
 - **Palette**: Deep Institutional Navy (`#05244F`), Growth Emerald (`#10B981`, `#2D7B39`), Crisp White (`#FFFFFF`), and Slate surfaces (`#F8FAFC`).
 - **Typography**: Dual Google Fonts hierarchy with `Plus Jakarta Sans` for display headlines and `DM Sans` for body copy.
 - **Glassmorphism**: Multi-layered frosted glass navbar with sticky scroll backdrop blur and pulsing RBI live status beacon.
-- **Interactive Working Capital Calculator**: Live instant estimator with dynamic slider for facility ticket size (₹5L to ₹5Cr+), tenor selector (30–120 days), and one-click form pre-filling.
+- **Interactive Working Capital Calculator**: Live instant estimator with dynamic slider for facility ticket size (₹5L to ₹5Cr+), tenor selector (30–90 days), and one-click form pre-filling.
 - **Enhanced Product Cards**: 3D elevation cards with feature checklists, advance percentage badges, and direct application routing.
 - **6-Step Financing Journey**: Clear milestone timeline with turnaround indicators from KYC to direct account credit within 48 hours.
 - **Corporate Governance & Team**: Executive leadership cards with DIN, credentials, and LinkedIn links.
