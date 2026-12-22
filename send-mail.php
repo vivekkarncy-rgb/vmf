@@ -96,7 +96,11 @@ $skipKeys = ['_subject', '_replyto', '_template', 'Channel', 'Channel_Code', 'Re
 $rowsHtml = '';
 foreach ($data as $key => $val) {
     if (in_array($key, $skipKeys, true)) continue;
-    $label = htmlspecialchars(str_replace('_', ' ', $key), ENT_QUOTES, 'UTF-8');
+    $rawLabel = str_replace('_', ' ', $key);
+    if (in_array($key, ['Transmitted_At', 'Sent_On', 'Sent_at', 'Sent_At'], true)) {
+        $rawLabel = 'Sent at:';
+    }
+    $label = htmlspecialchars($rawLabel, ENT_QUOTES, 'UTF-8');
     $value = nl2br(htmlspecialchars((string)$val, ENT_QUOTES, 'UTF-8'));
     $rowsHtml .= "
       <tr>
@@ -122,11 +126,8 @@ $htmlBody = <<<HTML
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #7BB638; font-weight: 700; margin-bottom: 4px;">VMF Finance Limited &bull; RBI Registered NBFC-ICC</div>
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #7BB638; font-weight: 700; margin-bottom: 4px;">VMF Finance Limited</div>
                     <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">New Customer Enquiry Received</h1>
-                  </td>
-                  <td align="right" style="vertical-align: top;">
-                    <span style="display: inline-block; background: rgba(123, 182, 56, 0.18); border: 1px solid rgba(123, 182, 56, 0.45); color: #A7F3D0; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;">{$channel}</span>
                   </td>
                 </tr>
               </table>

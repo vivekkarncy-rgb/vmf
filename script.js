@@ -3953,7 +3953,7 @@ function handleChatSubmit(e) {
         Email_Address: finalPayload.email,
         Phone_Number: `+91 ${finalPayload.phone}`,
         Requirement: finalPayload.message,
-        Sent_On: finalPayload.displayTime
+        Sent_at: finalPayload.displayTime
       }).then(res => {
         if (res && res.docket) finalPayload.ticketId = res.docket;
       }).finally(() => {
@@ -3980,7 +3980,7 @@ function handleChatSubmit(e) {
             <div><strong>Email Address:</strong> ${escapeHtml(finalPayload.email)}</div>
             <div><strong>Phone Number:</strong> +91 ${escapeHtml(finalPayload.phone)}</div>
             <div><strong>Requirement:</strong> "${escapeHtml(finalPayload.message)}"</div>
-            <div><strong>Sent on:</strong> ${finalPayload.displayTime}</div>
+            <div><strong>Sent at:</strong> ${finalPayload.displayTime}</div>
             <div><strong>Status:</strong> Assigned to Credit Underwriting Officer</div>
           </div>
         </div>`;
