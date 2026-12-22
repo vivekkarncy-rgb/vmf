@@ -1383,10 +1383,10 @@ function unlockPageScroll() {
   }
 }
 
-function updateModalFacilityTitle(val) {
+function updateModalFacilityTitle() {
   const title = document.getElementById('modalFacilityTitle');
-  if (title && val) {
-    title.innerText = 'Apply: ' + val;
+  if (title) {
+    title.innerText = 'Enquiry Form';
   }
 }
 window.updateModalFacilityTitle = updateModalFacilityTitle;
@@ -1406,7 +1406,7 @@ function openApplyModal(facilityName) {
     input.value = selectedVal;
   }
 
-  if (title) title.innerText = 'Apply: ' + selectedVal;
+  if (title) title.innerText = 'Enquiry Form';
   if (modal) modal.classList.add('open');
   lockPageScroll();
 }
@@ -1808,7 +1808,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mFacility) {
     mFacility.addEventListener('change', () => {
       const title = document.getElementById('modalFacilityTitle');
-      if (title && mFacility.value) title.innerText = 'Apply: ' + mFacility.value;
+      if (title) title.innerText = 'Enquiry Form';
     });
   }
 });
