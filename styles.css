@@ -265,7 +265,7 @@ a:hover {
   display: block;
   object-fit: contain;
   transition: transform 0.2s ease, opacity 0.2s ease;
-  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
 }
 
 .brand:hover .brand-logo-img {

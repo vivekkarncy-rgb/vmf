@@ -192,8 +192,9 @@ section:not(.prefooter-journey-sec):not(.contact-section) h2,
 }
 
 .brand-logo-img {
-  height: 40px;
+  height: 54px;
   width: auto;
+  image-rendering: auto;
   transition: transform 0.2s ease;
 }
 
