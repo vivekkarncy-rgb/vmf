@@ -4079,10 +4079,14 @@ function handleChatSubmit(e) {
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
-  // Conditional Logic Branch 11: Apply / Online Form
-  else if (lower.includes('apply') || lower.includes('form') || lower.includes('register') || lower.includes('submit')) {
-    botReply = `<strong>Apply Online for Facility:</strong><br>
-    Click below to open our quick online application form.<br><br>
+  // Conditional Logic Branch 11: Apply / Online Form / Process Steps
+  else if (lower.includes('apply') || lower.includes('form') || lower.includes('register') || lower.includes('submit') || lower.includes('process') || lower.includes('step') || lower.includes('how it works')) {
+    botReply = `<strong>Apply Online for Facility:</strong><br><br>
+    <strong>Step 1:</strong><br>
+    1. Fill in your business details in our application form below.<br><br>
+    <strong>Step 2 (Later):</strong><br>
+    2. Upload basic KYC and banking statements for instant check.<br>
+    3. Review transparent sanction terms and draw down funds directly.<br><br>
     <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Go to Application Form</button>`;
 
     followUps = [
