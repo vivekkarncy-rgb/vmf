@@ -3710,20 +3710,9 @@ function handleQuickChip(topic) {
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'eligibility') {
-    userText = "What are the eligibility criteria and parameters?";
-    botReply = `<strong>Eligibility &amp; Appraisal Parameters:</strong><br>
-    &bull; <strong>Entity Form:</strong> MSMEs, Private Limited Companies, LLPs, and registered Partnerships.<br>
-    &bull; <strong>Operational Vintage:</strong> Minimum 1–2 years of continuous commercial operations.<br>
-    &bull; <strong>Buyer Quality:</strong> Regular transactions with established corporate, institutional, or government buyers.<br>
-    &bull; <strong>Banking Discipline:</strong> Clean repayment conduct with healthy cash flow velocity.<br><br>
-    <button class="chat-action-btn" onclick="toggleChatbot(); openApplyModal('Invoice Financing')">Check Your Eligibility Now</button>`;
-
-    followUps = [
-      { action: 'apply', label: 'Fill Eligibility Form' },
-      { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Support Desk' },
-      { action: 'main_menu', label: 'Back to List' }
-    ];
+    toggleChatbot();
+    openApplyModal('Invoice Financing');
+    return;
   } else if (topic === 'rates') {
     userText = "What are the interest rates, charges, and turnaround times?";
     botReply = `<strong>Pricing &amp; Sanction Transparency:</strong><br>
