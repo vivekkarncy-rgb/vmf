@@ -2926,6 +2926,21 @@ reveal-wrapper[mode="section"] {
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
 }
 
+.contact-v2-phone-wrap:has(.is-valid) {
+  border-color: #10B981 !important;
+  background-color: #F0FDF4 !important;
+}
+
+.contact-v2-phone-wrap:has(.is-invalid) {
+  border-color: #EF4444 !important;
+  background-color: #FEF2F2 !important;
+}
+
+.contact-v2-phone-input.is-valid,
+.contact-v2-phone-input.is-invalid {
+  box-shadow: none !important;
+}
+
 .field-error-msg {
   display: none;
   color: #DC2626;

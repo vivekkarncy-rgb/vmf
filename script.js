@@ -1653,6 +1653,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const countryCodeSelect = document.getElementById('contactCountryCode');
+  if (countryCodeSelect && phoneInput) {
+    countryCodeSelect.addEventListener('change', () => {
+      if (phoneInput.value.trim() || phoneInput.classList.contains('is-invalid') || phoneInput.classList.contains('is-valid')) {
+        const err = validatePhone(phoneInput.value, countryCodeSelect.value || '+91');
+        if (err) setFieldError(phoneInput, errPhone, err);
+        else clearFieldError(phoneInput, errPhone);
+      }
+    });
+  }
+
   if (typeSelect) {
     typeSelect.addEventListener('change', () => {
       if (typeSelect.value) clearFieldError(typeSelect, errType);
@@ -1665,6 +1676,11 @@ document.addEventListener('DOMContentLoaded', () => {
         clearFieldError(msgInput, errMsg);
       }
     });
+    msgInput.addEventListener('blur', () => {
+      if (msgInput.value.trim() && msgInput.value.trim().length < 10) {
+        setFieldError(msgInput, errMsg, 'Please provide details regarding your requirement (min 10 characters).');
+      }
+    });
   }
 
   if (consentBox) {
@@ -1674,49 +1690,109 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Modal form real-time validation listeners
+  const mBus = document.getElementById('mBusinessName');
+  const mPerson = document.getElementById('mContactPerson');
+  const mPhone = document.getElementById('mPhone');
+  const mFund = document.getElementById('mFundingAmt');
+  const errMBus = document.getElementById('errorMBusinessName');
+  const errMPerson = document.getElementById('errorMContactPerson');
+  const errMPhone = document.getElementById('errorMPhone');
+  const errMFund = document.getElementById('errorMFundingAmt');
+
+  if (mBus) {
+    mBus.addEventListener('input', () => {
+      if (mBus.classList.contains('is-invalid') && mBus.value.trim().length >= 2) {
+        clearFieldError(mBus, errMBus);
+      }
+    });
+  }
+  if (mPerson) {
+    mPerson.addEventListener('input', () => {
+      if (mPerson.classList.contains('is-invalid') && !validateFullName(mPerson.value)) {
+        clearFieldError(mPerson, errMPerson);
+      }
+    });
+  }
+  if (mPhone) {
+    mPhone.addEventListener('input', () => {
+      mPhone.value = mPhone.value.replace(/[^\d+\s-]/g, '');
+      const digits = mPhone.value.replace(/\D/g, '');
+      if (mPhone.classList.contains('is-invalid') && digits.length >= 10 && digits.length <= 15) {
+        clearFieldError(mPhone, errMPhone);
+      }
+    });
+  }
+  if (mFund) {
+    mFund.addEventListener('change', () => {
+      if (mFund.value) clearFieldError(mFund, errMFund);
+    });
+  }
 });
 
 function handleModalSubmit(e) {
   e.preventDefault();
+  const form = e.target;
   const busInput = document.getElementById('mBusinessName');
   const personInput = document.getElementById('mContactPerson');
   const phoneInput = document.getElementById('mPhone');
   const fundInput = document.getElementById('mFundingAmt');
 
+  const errBus = document.getElementById('errorMBusinessName');
+  const errPerson = document.getElementById('errorMContactPerson');
+  const errPhone = document.getElementById('errorMPhone');
+  const errFund = document.getElementById('errorMFundingAmt');
+
   let valid = true;
-  if (!busInput || !busInput.value.trim()) {
-    if (busInput) busInput.classList.add('is-invalid');
+  let firstInvalid = null;
+
+  if (!busInput || busInput.value.trim().length < 2) {
+    setFieldError(busInput, errBus, 'Please enter your business or entity name (min 2 characters).');
     valid = false;
-  } else if (busInput) {
-    busInput.classList.remove('is-invalid');
-    busInput.classList.add('is-valid');
+    if (!firstInvalid) firstInvalid = busInput;
+  } else {
+    clearFieldError(busInput, errBus);
   }
 
-  if (!personInput || !personInput.value.trim()) {
-    if (personInput) personInput.classList.add('is-invalid');
+  const personErr = validateFullName(personInput ? personInput.value : '');
+  if (personErr) {
+    setFieldError(personInput, errPerson, personErr);
     valid = false;
-  } else if (personInput) {
-    personInput.classList.remove('is-invalid');
-    personInput.classList.add('is-valid');
+    if (!firstInvalid) firstInvalid = personInput;
+  } else {
+    clearFieldError(personInput, errPerson);
   }
 
-  if (!phoneInput || !phoneInput.value.trim() || phoneInput.value.replace(/\D/g, '').length < 10) {
-    if (phoneInput) phoneInput.classList.add('is-invalid');
+  const digits = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+  if (!phoneInput || digits.length < 10 || digits.length > 15) {
+    setFieldError(phoneInput, errPhone, 'Please enter a valid 10-digit phone number.');
     valid = false;
-  } else if (phoneInput) {
-    phoneInput.classList.remove('is-invalid');
-    phoneInput.classList.add('is-valid');
+    if (!firstInvalid) firstInvalid = phoneInput;
+  } else {
+    clearFieldError(phoneInput, errPhone);
   }
 
   if (!fundInput || !fundInput.value.trim()) {
-    if (fundInput) fundInput.classList.add('is-invalid');
+    setFieldError(fundInput, errFund, 'Please select a funding amount range.');
     valid = false;
-  } else if (fundInput) {
-    fundInput.classList.remove('is-invalid');
-    fundInput.classList.add('is-valid');
+    if (!firstInvalid) firstInvalid = fundInput;
+  } else {
+    clearFieldError(fundInput, errFund);
   }
 
-  if (!valid) return;
+  if (!valid) {
+    if (firstInvalid && typeof firstInvalid.focus === 'function') firstInvalid.focus();
+    return;
+  }
+
+  if (form) form.reset();
+  [
+    [busInput, errBus],
+    [personInput, errPerson],
+    [phoneInput, errPhone],
+    [fundInput, errFund]
+  ].forEach(([el, errEl]) => resetValidationState(el, errEl));
 
   closeAppModal();
   const randNum = Math.floor(1000 + Math.random() * 9000);
