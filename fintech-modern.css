@@ -1948,8 +1948,8 @@ section:not(.prefooter-journey-sec):not(.contact-section) h2,
 }
 .policy-modal-dialog {
   position: relative;
-  width: 92%;
-  max-width: 984px;
+  width: 94%;
+  max-width: 1180px;
   max-height: 85vh;
   max-height: 85dvh;
   background: #FFFFFF;
