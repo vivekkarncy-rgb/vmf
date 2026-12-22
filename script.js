@@ -3590,7 +3590,7 @@ function appendInteractiveOptions(options) {
     if (opt.action === 'apply') {
       const fac = opt.facility || 'Invoice Financing';
       return `<button type="button" class="chat-chip chat-chip-action" onclick="(() => { toggleChatbot(); openApplyModal('${fac}'); })()">
-        <span>${opt.label || 'Apply Online'}</span>
+        <span>${opt.label || 'Apply'}</span>
       </button>`;
     }
     if (opt.action === 'calc') {
@@ -3639,10 +3639,9 @@ function showChatMainMenu(echoUser = true) {
     { key: 'po', label: 'Purchase Order Financing' },
     { key: 'wc', label: 'Working Capital Financing' },
     { key: 'docs', label: 'Required Documents Checklist' },
-    { key: 'eligibility', label: 'Eligibility & Limits' },
     { key: 'rates', label: 'Pricing & Sanction Turnaround' },
     { key: 'query', label: 'Send a Query to Team' },
-    { action: 'apply', label: 'Apply Online' },
+    { action: 'apply', label: 'Check Eligibility / Apply' },
     { action: 'call', label: 'Call Now (+91 998 916 6675)' }
   ];
 
@@ -4116,7 +4115,7 @@ function handleChatSubmit(e) {
   }
   // Conditional Logic Branch 11: Apply / Online Form / Process Steps
   else if (lower.includes('apply') || lower.includes('form') || lower.includes('register') || lower.includes('submit') || lower.includes('process') || lower.includes('step') || lower.includes('how it works')) {
-    botReply = `<strong>Apply Online for Facility:</strong><br><br>
+    botReply = `<strong>Apply for Facility:</strong><br><br>
     <strong>Step 1:</strong><br>
     1. Fill in your business details in our application form below.<br><br>
     <strong>Step 2 (Later):</strong><br>
