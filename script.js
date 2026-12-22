@@ -1489,27 +1489,20 @@ function validatePhone(phone, countryCode = '+91') {
   return '';
 }
 
-const VMF_PHP_ENDPOINT = 'send-mail.php';
 const VMF_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/info@vmffinance.com';
 
-async function sendVmfEnquiryEmail(payload) {
-  // Primary: Branded HTML email template via Hostinger PHP mailer
-  try {
-    const phpRes = await fetch(VMF_PHP_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-    if (phpRes.ok) {
-      const phpData = await phpRes.json();
-      if (phpData && phpData.success) return phpData;
-    }
-  } catch (_) {}
+let _vmfRefCounter = 0;
+function generateUniqueRef() {
+  _vmfRefCounter = (_vmfRefCounter + 1) % 100;
+  const now = new Date();
+  const yr = now.getFullYear();
+  const ts = Date.now().toString(36).toUpperCase().slice(-4);
+  const rand = Math.floor(10 + Math.random() * 90);
+  const seq = String(_vmfRefCounter).padStart(2, '0');
+  return `VMF-${yr}-${ts}${rand}${seq}`;
+}
 
-  // Fallback: FormSubmit static endpoint (for Vercel / static mirrors)
+async function sendVmfEnquiryEmail(payload) {
   try {
     const res = await fetch(VMF_EMAIL_ENDPOINT, {
       method: 'POST',
@@ -1521,7 +1514,7 @@ async function sendVmfEnquiryEmail(payload) {
     });
     return await res.json();
   } catch (err) {
-    console.warn('[VMF Mail] Network/delivery fallback:', err);
+    console.warn('[VMF Mail] Delivery error:', err);
     return null;
   }
 }
@@ -1621,8 +1614,7 @@ function handleContactSubmit(e) {
     btn.innerHTML = `<span class="contact-spinner"></span> <span>Registering Application...</span>`;
   }
 
-  const randNum = Math.floor(1000 + Math.random() * 9000);
-  const ref = 'VMF-APP-' + new Date().getFullYear() + '-' + randNum;
+  const ref = generateUniqueRef();
   const businessName = document.getElementById('contactBusiness')?.value.trim() || 'Not Provided';
 
   sendVmfEnquiryEmail({
@@ -1630,7 +1622,7 @@ function handleContactSubmit(e) {
     _replyto: emailInput.value.trim(),
     _template: 'table',
     Channel: 'Website Contact Form',
-    Reference_Docket: ref,
+    Reference_Number: ref,
     Full_Name: nameInput.value.trim(),
     Work_Email: emailInput.value.trim(),
     Phone_Number: `${countryCode} ${phoneInput.value.trim()}`,
@@ -1860,8 +1852,7 @@ function handleModalSubmit(e) {
     return;
   }
 
-  const randNum = Math.floor(1000 + Math.random() * 9000);
-  const ref = 'VMF-APP-' + new Date().getFullYear() + '-' + randNum;
+  const ref = generateUniqueRef();
   const selectedFacility = document.getElementById('modalFacilityInput')?.value || 'MSME Financing';
   const cityState = document.getElementById('mCity')?.value.trim() || 'Not Provided';
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
@@ -1873,10 +1864,10 @@ function handleModalSubmit(e) {
   }
 
   sendVmfEnquiryEmail({
-    _subject: `New VMF Application (${selectedFacility}) - ${ref}`,
+    _subject: `New VMF Enquiry (${selectedFacility}) - ${ref}`,
     _template: 'table',
     Channel: 'Application Popup',
-    Reference_Docket: ref,
+    Reference_Number: ref,
     Selected_Facility: selectedFacility,
     Business_Name: busInput.value.trim(),
     Contact_Person: personInput.value.trim(),
@@ -3867,7 +3858,7 @@ function handleChatSubmit(e) {
       chatQuerySession.data.message = q;
 
       const finalPayload = {
-        ticketId: 'VMF-QRY-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000),
+        ticketId: generateUniqueRef(),
         name: chatQuerySession.data.name,
         email: chatQuerySession.data.email,
         phone: chatQuerySession.data.phone,
@@ -3897,7 +3888,7 @@ function handleChatSubmit(e) {
         _replyto: finalPayload.email,
         _template: 'table',
         Channel: 'Support Chatbot',
-        Reference_Docket: finalPayload.ticketId,
+        Reference_Number: finalPayload.ticketId,
         Full_Name: finalPayload.name,
         Email_Address: finalPayload.email,
         Phone_Number: `+91 ${finalPayload.phone}`,
@@ -3908,7 +3899,7 @@ function handleChatSubmit(e) {
       // 3. Render Confirmation Docket in chat
       const confirmationDocket = `<div class="chat-query-receipt">
         <div class="chat-receipt-badge">Query Delivered to Team</div>
-        <div class="chat-receipt-title">Reference Docket: ${finalPayload.ticketId}</div>
+        <div class="chat-receipt-title">Reference Number: ${finalPayload.ticketId}</div>
         <p class="chat-receipt-desc">
           Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully transmitted directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>). An underwriting officer will review your details and connect with you within 2 business hours.
         </p>
