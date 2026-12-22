@@ -3970,7 +3970,10 @@ function handleChatSubmit(e) {
         const confirmationDocket = `<div class="chat-query-receipt">
           <div class="chat-receipt-title">Reference Number: ${finalPayload.ticketId}</div>
           <p class="chat-receipt-desc">
-            Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully transmitted directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>). An underwriting officer will review your details and connect with you within 2 business hours.
+            Thank you, <strong>${escapeHtml(finalPayload.name)}</strong>! Your query has been successfully sent directly to the VMF Credit &amp; Underwriting Team (<strong>info@vmffinance.com</strong>).
+          </p>
+          <p class="chat-receipt-desc">
+            An underwriting officer will review your details and connect with you within 24 hours.
           </p>
           <div class="chat-receipt-details">
             <div><strong>Full Name:</strong> ${escapeHtml(finalPayload.name)}</div>
