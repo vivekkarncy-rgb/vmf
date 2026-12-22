@@ -3359,6 +3359,15 @@ section,
   position: relative;
 }
 
+.bot-msg .chat-bubble {
+  line-height: 1.55;
+}
+
+.chat-para-gap {
+  display: block;
+  height: 8px;
+}
+
 .chat-time {
   display: block;
   font-size: 10px;

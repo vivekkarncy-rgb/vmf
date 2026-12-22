@@ -3435,11 +3435,15 @@ function appendChatMsg(sender, htmlContent) {
   const msgContainer = document.getElementById('chatMessages');
   if (!msgContainer) return;
   
+  const formattedContent = sender === 'bot'
+    ? htmlContent.replace(/(<br\s*\/?>\s*)+/gi, '<span class="chat-para-gap" aria-hidden="true"></span>')
+    : htmlContent;
+
   const msgDiv = document.createElement('div');
   msgDiv.className = `chat-msg ${sender === 'user' ? 'user-msg' : 'bot-msg'}`;
   msgDiv.innerHTML = `
     <div class="chat-bubble">
-      ${htmlContent}
+      ${formattedContent}
       <span class="chat-time">${getChatTimestamp()}</span>
     </div>
   `;
