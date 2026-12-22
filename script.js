@@ -3330,7 +3330,7 @@ function appendInteractiveOptions(options) {
   chipsDiv.innerHTML = options.map(opt => {
     if (opt.action === 'call') {
       return `<button type="button" class="chat-chip chat-chip-call" onclick="handleQuickChip('agent')">
-        <span>Call Now (+91 40 2335 1234)</span>
+        <span>Call Now (+91 998 916 6675)</span>
       </button>`;
     }
     if (opt.action === 'cancel_query') {
@@ -3401,7 +3401,7 @@ function showChatMainMenu(echoUser = true) {
     { key: 'rates', label: 'Pricing & Sanction Turnaround' },
     { key: 'query', label: 'Send a Query to Team' },
     { action: 'apply', label: 'Apply Online' },
-    { action: 'call', label: 'Call Now (+91 40 2335 1234)' }
+    { action: 'call', label: 'Call Now (+91 998 916 6675)' }
   ];
 
   sendBotReply(botIntro, mainFollowUps, 450);
@@ -3453,7 +3453,7 @@ function handleQuickChip(topic) {
       { key: 'docs', label: 'Required Documents' },
       { action: 'calc', label: 'Calculate Advance' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'po') {
@@ -3470,7 +3470,7 @@ function handleQuickChip(topic) {
       { key: 'docs', label: 'Required Documents Checklist' },
       { action: 'apply', label: 'Apply for PO Financing' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'wc') {
@@ -3487,7 +3487,7 @@ function handleQuickChip(topic) {
       { action: 'calc', label: 'Open Estimate Calculator' },
       { key: 'eligibility', label: 'Eligibility Parameters' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'docs') {
@@ -3503,7 +3503,7 @@ function handleQuickChip(topic) {
     followUps = [
       { action: 'apply', label: 'Start Application' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'eligibility') {
@@ -3546,7 +3546,7 @@ function handleQuickChip(topic) {
     followUps = [
       { action: 'apply', label: 'Apply for Rapid Sanction' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'apply') {
@@ -3560,7 +3560,7 @@ function handleQuickChip(topic) {
     followUps = [
       { action: 'apply', label: 'Open Application Form' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   } else if (topic === 'agent' || topic === 'call') {
@@ -3570,15 +3570,15 @@ function handleQuickChip(topic) {
     <div class="chat-advisor-card">
       <div style="font-weight: 700; color: #05244F; font-size: 14.5px; margin-bottom: 4px;">Direct Underwriting Line</div>
       <div class="chat-advisor-row">
-        <strong>Phone:</strong> <a href="tel:+914023351234" style="color: #15803D; font-weight: 700; text-decoration: underline;">+91 40 2335 1234</a>
-        <button class="chat-copy-btn" onclick="copyChatPhone('+914023351234', this)">Copy</button>
+        <strong>Phone:</strong> <a href="tel:+919989166675" style="color: #15803D; font-weight: 700; text-decoration: underline;">+91 998 916 6675</a>
+        <button class="chat-copy-btn" onclick="copyChatPhone('+919989166675', this)">Copy</button>
       </div>
       <div class="chat-advisor-row"><strong>Email:</strong> <a href="mailto:credit@vmffinance.com" style="color: #05244F; font-weight: 600;">credit@vmffinance.com</a></div>
       <div class="chat-advisor-row"><strong>Operating Hours:</strong> Mon – Fri: 9:30 AM – 6:30 PM IST</div>
       <div class="chat-advisor-row"><strong>Corporate Office:</strong> Lumbini Avenue, Gachibowli, Hyderabad – 500032</div>
     </div>
-    <a href="tel:+914023351234" class="chat-call-direct-btn">
-      <span>Call +91 40 2335 1234 Now</span>
+    <a href="tel:+919989166675" class="chat-call-direct-btn">
+      <span>Call +91 998 916 6675 Now</span>
     </a>`;
 
     followUps = [
@@ -3744,7 +3744,7 @@ function handleChatSubmit(e) {
 
       sendBotReply(confirmationDocket, [
         { key: 'query', label: 'Send Another Query' },
-        { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+        { action: 'call', label: 'Call Now (+91 998 916 6675)' },
         { action: 'main_menu', label: 'Back to List' }
       ], 600);
       return;
@@ -3776,19 +3776,19 @@ function handleChatSubmit(e) {
     <div class="chat-advisor-card">
       <div style="font-weight: 700; color: #05244F; font-size: 14.5px;">Underwriting &amp; Commercial Lending Desk</div>
       <div class="chat-advisor-row">
-        <strong>Direct Line:</strong> <a href="tel:+914023351234" style="color: #15803D; font-weight: 700;">+91 40 2335 1234</a>
-        <button class="chat-copy-btn" onclick="copyChatPhone('+914023351234', this)">Copy</button>
+        <strong>Direct Line:</strong> <a href="tel:+919989166675" style="color: #15803D; font-weight: 700;">+91 998 916 6675</a>
+        <button class="chat-copy-btn" onclick="copyChatPhone('+919989166675', this)">Copy</button>
       </div>
       <div class="chat-advisor-row"><strong>Email:</strong> <a href="mailto:credit@vmffinance.com" style="color: #05244F;">credit@vmffinance.com</a></div>
       <div class="chat-advisor-row"><strong>Desk Hours:</strong> Mon – Fri: 9:30 AM – 6:30 PM IST</div>
     </div>
-    <a href="tel:+914023351234" class="chat-call-direct-btn">
-      <span>Call +91 40 2335 1234 Now</span>
+    <a href="tel:+919989166675" class="chat-call-direct-btn">
+      <span>Call +91 998 916 6675 Now</span>
     </a>`;
 
     followUps = [
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'apply', label: 'Fill Application Form' },
       { action: 'main_menu', label: 'Back to List' }
     ];
@@ -3803,7 +3803,7 @@ function handleChatSubmit(e) {
       { key: 'docs', label: 'Invoice Documents' },
       { action: 'calc', label: 'Calculate Advance' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3817,7 +3817,7 @@ function handleChatSubmit(e) {
       { key: 'docs', label: 'Required PO Documents' },
       { action: 'apply', label: 'Apply for PO Financing' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3831,7 +3831,7 @@ function handleChatSubmit(e) {
       { action: 'calc', label: 'Open Estimate Calculator' },
       { key: 'eligibility', label: 'Eligibility Parameters' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3848,7 +3848,7 @@ function handleChatSubmit(e) {
     followUps = [
       { action: 'apply', label: 'Submit Documents Online' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3890,7 +3890,7 @@ function handleChatSubmit(e) {
     followUps = [
       { action: 'apply', label: 'Apply for Rapid Sanction' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3903,7 +3903,7 @@ function handleChatSubmit(e) {
     followUps = [
       { action: 'apply', label: 'Open Application Form' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3918,7 +3918,7 @@ function handleChatSubmit(e) {
       { key: 'wc', label: 'Working Capital Financing' },
       { key: 'docs', label: 'Required Documents' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
@@ -3944,7 +3944,7 @@ function handleChatSubmit(e) {
       { key: 'po', label: 'Purchase Order Financing' },
       { key: 'docs', label: 'Check Documents' },
       { key: 'query', label: 'Send a Query to Team' },
-      { action: 'call', label: 'Call Now (+91 40 2335 1234)' },
+      { action: 'call', label: 'Call Now (+91 998 916 6675)' },
       { action: 'main_menu', label: 'Back to List' }
     ];
   }
