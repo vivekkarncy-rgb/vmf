@@ -1489,9 +1489,27 @@ function validatePhone(phone, countryCode = '+91') {
   return '';
 }
 
+const VMF_PHP_ENDPOINT = 'send-mail.php';
 const VMF_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/info@vmffinance.com';
 
 async function sendVmfEnquiryEmail(payload) {
+  // Primary: Branded HTML email template via Hostinger PHP mailer
+  try {
+    const phpRes = await fetch(VMF_PHP_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (phpRes.ok) {
+      const phpData = await phpRes.json();
+      if (phpData && phpData.success) return phpData;
+    }
+  } catch (_) {}
+
+  // Fallback: FormSubmit static endpoint (for Vercel / static mirrors)
   try {
     const res = await fetch(VMF_EMAIL_ENDPOINT, {
       method: 'POST',
@@ -1611,6 +1629,7 @@ function handleContactSubmit(e) {
     _subject: `New VMF Enquiry (${typeSelect.value}) - ${ref}`,
     _replyto: emailInput.value.trim(),
     _template: 'table',
+    Channel: 'Website Contact Form',
     Reference_Docket: ref,
     Full_Name: nameInput.value.trim(),
     Work_Email: emailInput.value.trim(),
@@ -1856,6 +1875,7 @@ function handleModalSubmit(e) {
   sendVmfEnquiryEmail({
     _subject: `New VMF Application (${selectedFacility}) - ${ref}`,
     _template: 'table',
+    Channel: 'Application Popup',
     Reference_Docket: ref,
     Selected_Facility: selectedFacility,
     Business_Name: busInput.value.trim(),
@@ -3876,6 +3896,7 @@ function handleChatSubmit(e) {
         _subject: `New Chatbot Query - ${finalPayload.ticketId}`,
         _replyto: finalPayload.email,
         _template: 'table',
+        Channel: 'Support Chatbot',
         Reference_Docket: finalPayload.ticketId,
         Full_Name: finalPayload.name,
         Email_Address: finalPayload.email,
