@@ -5370,3 +5370,14 @@ if (document.readyState === 'loading') {
 } else {
   initDesktopSideRails();
 }
+
+// Open mailto links directly without triggering page scroll jumps
+document.addEventListener('click', (e) => {
+  const mailLink = e.target.closest('a[href^="mailto:"]');
+  if (!mailLink) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const scrollY = window.scrollY;
+  window.location.href = mailLink.getAttribute('href');
+  requestAnimationFrame(() => window.scrollTo(0, scrollY));
+});
