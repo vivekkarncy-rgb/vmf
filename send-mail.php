@@ -176,11 +176,12 @@ function smtpRead($fp) {
     return $resp;
 }
 
-function smtpCmd($fp, $cmd, $expectCode) {
+function smtpCmd($fp, $cmd, $expectCode, $redact = false) {
     fwrite($fp, $cmd . "\r\n");
     $resp = smtpRead($fp);
     if (substr($resp, 0, 3) !== (string)$expectCode) {
-        throw new RuntimeException("SMTP error after [$cmd]: $resp");
+        $label = $redact ? '[REDACTED]' : $cmd;
+        throw new RuntimeException("SMTP error after [$label]: $resp");
     }
     return $resp;
 }
@@ -206,8 +207,8 @@ try {
 
     smtpCmd($fp, 'EHLO vmffinance.com', 250);
     smtpCmd($fp, 'AUTH LOGIN', 334);
-    smtpCmd($fp, base64_encode($smtpUser), 334);
-    smtpCmd($fp, base64_encode($smtpPass), 235);
+    smtpCmd($fp, base64_encode($smtpUser), 334, true);
+    smtpCmd($fp, base64_encode($smtpPass), 235, true);
 
     smtpCmd($fp, "MAIL FROM:<{$smtpUser}>", 250);
     smtpCmd($fp, "RCPT TO:<{$toEmail}>", 250);
