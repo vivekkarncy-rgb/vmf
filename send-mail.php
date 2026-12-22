@@ -15,6 +15,26 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$configPath = __DIR__ . '/mail-config.php';
+if (!file_exists($configPath)) {
+    http_response_code(503);
+    echo json_encode(['success' => false, 'message' => 'SMTP config missing']);
+    exit;
+}
+
+$config = require $configPath;
+$smtpHost = $config['host'] ?? 'smtp.office365.com';
+$smtpPort = (int)($config['port'] ?? 587);
+$smtpUser = $config['username'] ?? 'info@vmffinance.com';
+$smtpPass = $config['password'] ?? '';
+$toEmail  = $config['to'] ?? 'info@vmffinance.com';
+
+if (!$smtpUser || !$smtpPass) {
+    http_response_code(503);
+    echo json_encode(['success' => false, 'message' => 'SMTP credentials missing']);
+    exit;
+}
+
 $raw = file_get_contents('php://input');
 $data = json_decode($raw, true);
 if (!is_array($data)) {
@@ -23,18 +43,17 @@ if (!is_array($data)) {
     exit;
 }
 
-$to = 'info@vmffinance.com';
 $subject = isset($data['_subject']) ? strip_tags(trim($data['_subject'])) : 'New VMF Finance Enquiry';
 $replyTo = isset($data['_replyto']) && filter_var($data['_replyto'], FILTER_VALIDATE_EMAIL)
     ? $data['_replyto']
-    : 'info@vmffinance.com';
+    : $toEmail;
 $channel = isset($data['Channel']) ? htmlspecialchars($data['Channel'], ENT_QUOTES, 'UTF-8') : 'Website Enquiry';
-$docket = isset($data['Reference_Docket']) ? htmlspecialchars($data['Reference_Docket'], ENT_QUOTES, 'UTF-8') : ('VMF-' . date('Y') . '-' . rand(1000, 9999));
+$docket  = isset($data['Reference_Number']) ? htmlspecialchars($data['Reference_Number'], ENT_QUOTES, 'UTF-8') : ('VMF-' . date('Y') . '-' . rand(100000, 999999));
 
 date_default_timezone_set('Asia/Kolkata');
 $submittedAt = date('d M Y, h:i A') . ' IST';
 
-$skipKeys = ['_subject', '_replyto', '_template', 'Channel', 'Reference_Docket'];
+$skipKeys = ['_subject', '_replyto', '_template', 'Channel', 'Reference_Number'];
 $rowsHtml = '';
 foreach ($data as $key => $val) {
     if (in_array($key, $skipKeys, true)) continue;
@@ -59,7 +78,6 @@ $htmlBody = <<<HTML
     <tr>
       <td align="center">
         <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="max-width: 620px; width: 100%; background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E2E8F0; box-shadow: 0 10px 28px rgba(5, 36, 79, 0.08);">
-          <!-- Header -->
           <tr>
             <td style="background: linear-gradient(135deg, #05244F 0%, #0A3775 100%); padding: 24px 28px; color: #FFFFFF;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
@@ -75,14 +93,12 @@ $htmlBody = <<<HTML
               </table>
             </td>
           </tr>
-
-          <!-- Docket Strip -->
           <tr>
             <td style="background: #F0FDF4; border-bottom: 1px solid #BBF7D0; padding: 14px 28px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td style="font-size: 13px; color: #166534;">
-                    <strong>Reference Docket:</strong> <span style="font-family: monospace; font-size: 13.5px; font-weight: 700;">{$docket}</span>
+                    <strong>Reference Number:</strong> <span style="font-family: monospace; font-size: 13.5px; font-weight: 700;">{$docket}</span>
                   </td>
                   <td align="right" style="font-size: 12px; color: #15803D;">
                     {$submittedAt}
@@ -91,20 +107,16 @@ $htmlBody = <<<HTML
               </table>
             </td>
           </tr>
-
-          <!-- Details Table -->
           <tr>
             <td style="padding: 24px 28px;">
               <p style="margin: 0 0 16px 0; font-size: 14px; color: #475569; line-height: 1.55;">
-                A new financing enquiry has been submitted through <strong>vmffinance.com</strong>. Full details are below:
+                A new enquiry has been submitted through <strong>vmffinance.com</strong>. Full details are below:
               </p>
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; border-collapse: collapse;">
                 {$rowsHtml}
               </table>
             </td>
           </tr>
-
-          <!-- Footer -->
           <tr>
             <td style="background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 16px 28px; font-size: 12px; color: #64748B; line-height: 1.55;">
               <strong style="color: #05244F;">VMF Finance Limited</strong> &bull; Plot No 754, 1st Floor, DBK Heights, Road No-38, Sri Swamy Ayyappa Society, Hyderabad, Telangana 500081.<br>
@@ -119,19 +131,72 @@ $htmlBody = <<<HTML
 </html>
 HTML;
 
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/html; charset=UTF-8',
-    'From: VMF Finance Website <noreply@vmffinance.com>',
-    'Reply-To: ' . $replyTo,
-    'X-Mailer: PHP/' . phpversion()
-];
+function smtpRead($fp) {
+    $resp = '';
+    while ($line = fgets($fp, 515)) {
+        $resp .= $line;
+        if (isset($line[3]) && $line[3] === ' ') break;
+    }
+    return $resp;
+}
 
-$sent = @mail($to, $subject, $htmlBody, implode("\r\n", $headers));
+function smtpCmd($fp, $cmd, $expectCode) {
+    fwrite($fp, $cmd . "\r\n");
+    $resp = smtpRead($fp);
+    if (substr($resp, 0, 3) !== (string)$expectCode) {
+        throw new RuntimeException("SMTP error after [$cmd]: $resp");
+    }
+    return $resp;
+}
 
-if ($sent) {
+try {
+    $fp = stream_socket_client("tcp://{$smtpHost}:{$smtpPort}", $errno, $errstr, 15);
+    if (!$fp) {
+        throw new RuntimeException("Connect failed: $errstr ($errno)");
+    }
+    stream_set_timeout($fp, 15);
+
+    $greeting = smtpRead($fp);
+    if (substr($greeting, 0, 3) !== '220') {
+        throw new RuntimeException("Unexpected greeting: $greeting");
+    }
+
+    smtpCmd($fp, 'EHLO vmffinance.com', 250);
+    smtpCmd($fp, 'STARTTLS', 220);
+
+    if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
+        throw new RuntimeException('TLS negotiation failed');
+    }
+
+    smtpCmd($fp, 'EHLO vmffinance.com', 250);
+    smtpCmd($fp, 'AUTH LOGIN', 334);
+    smtpCmd($fp, base64_encode($smtpUser), 334);
+    smtpCmd($fp, base64_encode($smtpPass), 235);
+
+    smtpCmd($fp, "MAIL FROM:<{$smtpUser}>", 250);
+    smtpCmd($fp, "RCPT TO:<{$toEmail}>", 250);
+    smtpCmd($fp, 'DATA', 354);
+
+    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $msgHeaders = [
+        "Date: " . date('r'),
+        "From: VMF Finance Website <{$smtpUser}>",
+        "To: VMF Finance <{$toEmail}>",
+        "Reply-To: {$replyTo}",
+        "Subject: {$encodedSubject}",
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8",
+        "Content-Transfer-Encoding: base64"
+    ];
+
+    $encodedBody = chunk_split(base64_encode($htmlBody));
+    $payload = implode("\r\n", $msgHeaders) . "\r\n\r\n" . $encodedBody . "\r\n.";
+    smtpCmd($fp, $payload, 250);
+    smtpCmd($fp, 'QUIT', 221);
+    fclose($fp);
+
     echo json_encode(['success' => true, 'docket' => $docket]);
-} else {
+} catch (Throwable $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Mail server rejected message']);
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }

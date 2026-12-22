@@ -1505,6 +1505,7 @@ function validatePhone(phone, countryCode = '+91') {
   return '';
 }
 
+const VMF_PHP_ENDPOINT = 'send-mail.php';
 const VMF_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/info@vmffinance.com';
 
 let _vmfRefCounter = 0;
@@ -1519,6 +1520,23 @@ function generateUniqueRef() {
 }
 
 async function sendVmfEnquiryEmail(payload) {
+  // Primary: Branded ad-free HTML email template via Microsoft 365 SMTP (send-mail.php)
+  try {
+    const phpRes = await fetch(VMF_PHP_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (phpRes.ok) {
+      const phpData = await phpRes.json();
+      if (phpData && phpData.success) return phpData;
+    }
+  } catch (_) {}
+
+  // Fallback only if SMTP is not yet configured or on static mirror
   try {
     const res = await fetch(VMF_EMAIL_ENDPOINT, {
       method: 'POST',
