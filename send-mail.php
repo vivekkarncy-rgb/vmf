@@ -127,7 +127,7 @@ $htmlBody = <<<HTML
                 <tr>
                   <td>
                     <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #FFFFFF; font-weight: 700; margin-bottom: 6px;">VMF Finance Limited</div>
-                    <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.2;">New Customer Enquiry Received</h1>
+                    <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.2;">New Enquiry Received</h1>
                   </td>
                 </tr>
               </table>
