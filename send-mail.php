@@ -122,12 +122,12 @@ $htmlBody = <<<HTML
       <td align="center">
         <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="max-width: 620px; width: 100%; background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E2E8F0; box-shadow: 0 10px 28px rgba(5, 36, 79, 0.08);">
           <tr>
-            <td style="background: linear-gradient(135deg, #05244F 0%, #0A3775 100%); padding: 24px 28px; color: #FFFFFF;">
+            <td bgcolor="#2D7B39" style="background-color: #2D7B39; background: linear-gradient(135deg, #1E6B30 0%, #2D7B39 100%); padding: 26px 28px; color: #FFFFFF;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #7BB638; font-weight: 700; margin-bottom: 4px;">VMF Finance Limited</div>
-                    <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">New Customer Enquiry Received</h1>
+                    <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #FFFFFF; font-weight: 700; margin-bottom: 6px;">VMF Finance Limited</div>
+                    <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.2;">New Customer Enquiry Received</h1>
                   </td>
                 </tr>
               </table>
@@ -155,12 +155,6 @@ $htmlBody = <<<HTML
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; border-collapse: collapse;">
                 {$rowsHtml}
               </table>
-            </td>
-          </tr>
-          <tr>
-            <td style="background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 16px 28px; font-size: 12px; color: #64748B; line-height: 1.55;">
-              <strong style="color: #05244F;">VMF Finance Limited</strong> &bull; Plot No 754, 1st Floor, DBK Heights, Road No-38, Sri Swamy Ayyappa Society, Hyderabad, Telangana 500081.<br>
-              Hit <strong>Reply</strong> to respond directly to <span style="color: #05244F;">{$replyTo}</span>.
             </td>
           </tr>
         </table>
