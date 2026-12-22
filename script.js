@@ -3567,6 +3567,9 @@ function appendInteractiveOptions(options) {
   chipsDiv.className = 'chat-quick-chips chat-followup-chips';
   
   chipsDiv.innerHTML = options.map(opt => {
+    if (opt.action === 'gap') {
+      return `<div class="chat-chips-gap" aria-hidden="true"></div>`;
+    }
     if (opt.action === 'call') {
       return `<button type="button" class="chat-chip chat-chip-call" onclick="handleQuickChip('agent')">
         <span>Call Now (+91 998 916 6675)</span>
@@ -3638,11 +3641,13 @@ function showChatMainMenu(echoUser = true) {
     { key: 'invoice', label: 'Invoice Financing' },
     { key: 'po', label: 'Purchase Order Financing' },
     { key: 'wc', label: 'Working Capital Financing' },
+    { action: 'gap' },
     { key: 'docs', label: 'Required Documents Checklist' },
     { key: 'rates', label: 'Pricing & Sanction Turnaround' },
-    { key: 'query', label: 'Send a Query to Team' },
     { action: 'apply', label: 'Check Eligibility / Apply' },
-    { action: 'call', label: 'Call Now (+91 998 916 6675)' }
+    { action: 'gap' },
+    { action: 'call', label: 'Call Now (+91 998 916 6675)' },
+    { key: 'query', label: 'Send a Query to Team' }
   ];
 
   sendBotReply(botIntro, mainFollowUps, 450);

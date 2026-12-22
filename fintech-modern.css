@@ -3386,6 +3386,12 @@ section,
   min-width: 0;
 }
 
+.chat-chips-gap {
+  width: 100%;
+  height: 10px;
+  flex-shrink: 0;
+}
+
 .chat-time {
   display: block;
   font-size: 10px;
