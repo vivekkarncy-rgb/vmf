@@ -3025,6 +3025,8 @@ textarea:focus-visible,
   box-shadow: none !important;
 }
 
+#appModal select.form-control,
+.modal-dialog select.form-control,
 select.form-control {
   appearance: none !important;
   -webkit-appearance: none !important;
